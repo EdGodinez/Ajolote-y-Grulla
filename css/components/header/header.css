@@ -1,78 +1,73 @@
-nav{
+/* =========================
+   1. NAVBAR GENERAL
+   ========================= */
+
+nav {
     background-color: var(--azul-marino-intenso);
     font-family: var(--fuente-encabezados);
     color: var(--blanco-calido);
 }
-#formBusqueda{
-background-color: #e8e8e8;
-}
 
-#formBusqueda input{
-    background-color: #e8e8e8;
-    border-color: #e8e8e8;
-    color: var(--azul-marino-intenso);
-    outline: none;
-    border: 0;
-}
-#formBusqueda .barra-encabezado input :focus, #formBusqueda .barra-encabezado input :focus-visible{
-    background-color: #e8e8e8;
-    color: var(--lila);
-    outline: none !important;
-    box-shadow: none !important;
-    border-color: transparent !important;
-}
-.form-control:focus, .btn-busqueda:focus-visible, .btn-busqueda:focus,.btn-busqueda:active, #btnMenu{
-    box-shadow: none;
-    border-color: transparent;
-    border: 0;
-}
-
-.navbar-brand, nav .nav-item a{
-    color:var(--blanco-calido)
-}
-
-nav .nav-item a:hover{
-    color:var(--lila);
-}
-
-.input-group .nav-item .activo{
-       color: var(--rosa-coral);
-}
-
-#carritoCompra{
-    background-color: var(--menta);
-}
-
-#carritoCompra i{
-    color: var(--azul-marino-intenso);
-}
-
-#btnInicioSesion{
-    background-color: var(--rosa-sakura);
+.navbar-brand,
+nav .nav-item a {
     color: var(--blanco-calido);
 }
 
-.navbar-toggler-icon{
-    filter: invert(1) grayscale(100%) brightness(200%);
+#nombreTienda:hover,
+nav .nav-item a:hover {
+    color: var(--lila);
 }
 
-#logo{
+nav .nav-item .activo {
+    color: var(--rosa-coral);
+}
+
+/* Logo */
+#logo {
     width: 40px;
     height: 40px;
 }
 
-/* Buscador del navbar */
+/* Botón del menú responsive */
+.navbar-toggler-icon {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+#btnMenu {
+    border: none;
+    box-shadow: none;
+}
+
+
+/* =========================
+   2. BUSCADOR
+   ========================= */
+
 #formBusqueda {
     background-color: #e8e8e8;
     border: none;
-    padding: 8px 16px;
+    width: 420px;
+    max-width: 100%;
 }
 
-#formBusqueda input.form-control {
+#formBusqueda input {
     background-color: transparent;
     border: none;
-    padding: 8px 12px;
     color: var(--azul-marino-intenso);
+    outline: none;
+    box-shadow: none;
+}
+
+#formBusqueda .barra-encabezado input {
+    padding: 0.375rem 0.75rem;
+}
+
+#formBusqueda input:focus,
+#formBusqueda input:focus-visible {
+    background-color: transparent;
+    color: var(--azul-marino-intenso);
+    border-color: transparent;
+    outline: none;
     box-shadow: none;
 }
 
@@ -81,8 +76,236 @@ nav .nav-item a:hover{
     opacity: 1;
 }
 
+/* Botón de búsqueda */
 #formBusqueda .btn-busqueda {
     border: none;
-    padding: 8px;
     color: var(--azul-marino-intenso);
+}
+
+.btn-busqueda-Collapse {
+    color: var(--blanco-calido);
+}
+
+/* Eliminar efectos visuales de Bootstrap */
+.barra-encabezado .form-control:focus,
+.btn-busqueda:focus,
+.btn-busqueda:focus-visible,
+.btn-busqueda:active {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+
+/* =========================
+   3. CARRITO DE COMPRAS
+   ========================= */
+
+#carritoCompra {
+    background-color: var(--menta);
+}
+
+#carritoCompra i {
+    color: var(--azul-marino-intenso);
+}
+
+
+/* =========================
+   4. INICIO DE SESIÓN
+   ========================= */
+
+#btnInicioSesion {
+    background-color: var(--rosa-sakura);
+    color: var(--azul-marino-intenso);
+}
+
+
+/* =========================
+   5. USUARIO AUTENTICADO
+   ========================= */
+
+.btn-usuario.btn {
+    /* Colores del texto */
+    --bs-btn-color: var(--menta);
+    --bs-btn-hover-color: var(--menta);
+    --bs-btn-active-color: var(--menta);
+
+    /* Fondo transparente */
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-active-bg: transparent;
+
+    /* Contorno */
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: var(--menta);
+    --bs-btn-active-border-color: var(--menta);
+
+    font-weight: 600;
+
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Mantener contorno al abrir el dropdown */
+.btn-usuario.show {
+    border-color: var(--menta);
+}
+
+/* Accesibilidad con teclado */
+.btn-usuario:focus-visible {
+    outline: 2px solid var(--menta);
+    outline-offset: 2px;
+}
+
+/* Animación de la flecha del usuario */
+.btn-usuario.dropdown-toggle::after {
+    transition: transform 0.3s ease;
+}
+
+/* Girar flecha cuando el menú está abierto */
+.btn-usuario.dropdown-toggle.show::after {
+    transform: rotate(180deg);
+}
+
+
+/* =========================
+   6. OFFCANVAS DE BÚSQUEDA
+   ========================= */
+
+header #offcanvasBusqueda {
+    background-color: var(--azul-marino-intenso);
+    --bs-offcanvas-height: 15vh;
+
+    flex-direction: row-reverse;
+    align-items: center;
+}
+
+header #offcanvasBusqueda form {
+    width: 100%;
+}
+
+header #offcanvasBusqueda input {
+    width: 85%;
+}
+
+
+/* =========================
+   7. OFFCANVAS DEL MENÚ
+   ========================= */
+
+header #offcanvasMenu {
+    color: var(--blanco-calido);
+    background-color: var(--azul-marino-intenso);
+    --bs-offcanvas-width: 300px;
+}
+
+/* Solo afecta la lista principal de navegación */
+header #offcanvasMenu .navbar-nav {
+    display: block;
+}
+
+
+/* =========================
+   8. DISEÑO RESPONSIVE
+   ========================= */
+
+/* Pantallas grandes */
+@media (min-width: 1400px) {
+
+    #formBusqueda {
+        width: 420px;
+    }
+}
+
+/* Pantallas medianas */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+
+    #formBusqueda {
+        width: 320px;
+    }
+}
+
+/* Pantallas pequeñas y menú móvil */
+@media (max-width: 1199.98px) {
+
+    /* Buscador adaptable */
+    #formBusqueda {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Menú colapsado */
+    .navbar-collapse {
+        padding: 10px;
+        position: absolute;
+        text-align: center;
+        background-color: var(--azul-marino-intenso);
+        right: 0.5%;
+
+        border-bottom-left-radius: 0.5rem;
+        border-bottom-right-radius: 0.5rem;
+    }
+
+    .navbar-collapse .navbar-nav {
+        margin: 0 !important;
+        align-items: center;
+    }
+
+    .navbar-collapse .nav-item {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* =========================
+       USUARIO EN MÓVIL
+       ========================= */
+
+    /* Mantener contorno al abrir el menú */
+    #offcanvasMenu .btn-usuario.show {
+        border-color: var(--menta);
+    }
+
+    /* =========================
+       DROPDOWN EN MÓVIL
+       ========================= */
+
+    /* Evita que se muestre automáticamente */
+    #offcanvasMenu .dropdown-menu:not(.show) {
+        display: none;
+    }
+
+    /* Mostrar cuando Bootstrap agrega .show */
+    #offcanvasMenu .dropdown-menu.show {
+        display: block;
+    }
+
+    /* Integrar dropdown al menú móvil */
+    #offcanvasMenu .dropdown-menu {
+        position: static !important;
+
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+
+        min-width: 0;
+        padding: 0;
+        margin-top: 0.5rem;
+
+        transform: none !important;
+    }
+
+    /* Botón Cerrar sesión */
+    #offcanvasMenu .btn-cerrar-sesion {
+        color: var(--rosa-sakura);
+        background-color: transparent;
+
+        border-radius: 0.5rem;
+        padding: 10px 16px;
+        text-align: left;
+    }
+
+    #offcanvasMenu .btn-cerrar-sesion:hover {
+        color: var(--blanco-calido);
+        background-color: rgba(255, 255, 255, 0.08);
+    }
 }

@@ -1,0 +1,46 @@
+body {
+  --color-ondas: var(--lila);
+}
+
+/* Titulares de iniciar sesión y registro */
+.formularios h1 {
+  color: var(--azul-marino-intenso);
+}
+
+.eyebrow-gray {
+    padding: .8rem 0;
+    font-size: 13px !important;
+    color: gray;
+}
+
+.eyebrow-gray span {
+    background:rgba(128, 128, 128, 0.219);
+    height: 1px;
+}
+
+#col-overlay {
+  background-color: #fdfaf6;
+  transition: transform 0.6s ease-out;
+}
+
+.form-control:focus {
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    border-color: var(--menta);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(183, 230, 219, 0.5);
+}
+
+@media (min-width: 768px) {
+  #col-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  #col-overlay {
+    position: relative !important; 
+  }
+}

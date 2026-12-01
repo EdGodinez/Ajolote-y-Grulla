@@ -1,4 +1,7 @@
 
+
+/* Sección Misión, Visión y Valores */
+
 .seccion-mvv {
   background-color: #f8f9fa;
   background-image: url("/assets/images/fondo.jpg") !important;
@@ -10,18 +13,22 @@
   z-index: 1;
 }
 
-/* Evita que el contenedor del carrusel o sus diapositivas tapen el fondo con blanco/gris */
+/* Transparencia del carrusel */
+
 .seccion-mvv .carousel,
 .seccion-mvv .carousel-inner,
 .seccion-mvv .carousel-item {
   background: transparent !important;
 }
 
+/* Carrusel */
+
 #slider-codersfree .carousel-item {
   padding: 20px 15px;
 }
 
-/* Contenedor principal de cada slide: foto izquierda + tarjeta derecha */
+/* Contenedor principal de cada diapositiva */
+
 .mvv-slide-box {
   display: flex;
   align-items: center;
@@ -29,10 +36,11 @@
   max-width: 900px;
   min-height: 380px;
   margin: 0 auto;
-  padding: 0 45px; /* Espacio para que no lo tapen las flechas del carrusel */
+  padding: 0 45px;
 }
 
-/* Foto circular grande a la izquierda */
+/* Fotografía circular */
+
 .mvv-foto-circulo {
   width: 260px;
   height: 260px;
@@ -44,17 +52,18 @@
   z-index: 1;
 }
 
-/* Tarjeta blanca superpuesta a la derecha */
+/* Tarjetas de Misión, Visión y Valores */
+
 .card-carrusel,
 .card-vision,
 .card-valores {
   background-color: #ffffff !important;
-  background-image: none !important; /* Evita que choque con el fondo PNG anterior */
+  background-image: none !important;
   border-radius: 20px;
   max-width: 560px;
   width: 100%;
   min-height: 300px;
-  padding: 36px 40px 36px 70px; /* Espacio izquierdo por la superposición */
+  padding: 36px 40px 36px 70px;
   margin-left: -45px;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
   display: flex;
@@ -63,12 +72,16 @@
   z-index: 2;
 }
 
+/* Cuerpo de las tarjetas */
+
 .card-carrusel .card-body,
 .card-vision .card-body,
 .card-valores .card-body {
   padding: 0;
   width: 100%;
 }
+
+/* Títulos */
 
 .card-carrusel .card-title,
 .card-vision .card-title,
@@ -81,18 +94,29 @@
   color: #e94f63;
 }
 
+/* Textos */
+
 .card-carrusel .card-text,
 .card-vision .card-text,
 .card-valores .card-text {
   max-width: 420px;
   margin: 0 auto;
-  text-align: left; /* Más legible que justificado en tarjetas */
+  text-align: left;
   font-size: 16px;
   line-height: 1.65;
   color: #4b5563;
 }
 
+/* Iconos del carrusel */
+
+#slider-codersfree .carousel-icon {
+  font-size: 3rem;
+  color: var(--rosa-coral);
+  margin-bottom: 10px;
+}
+
 /* Indicadores inferiores */
+
 #slider-codersfree .carousel-indicators {
   bottom: -45px;
   margin-bottom: 0;
@@ -105,8 +129,41 @@
   background-color: #9ca3af;
 }
 
-/* Responsivo para celulares y pantallas medianas */
+/* Tablets */
+
+@media (max-width: 992px) {
+
+  #slider-codersfree .carousel-item {
+    padding: 20px 15px;
+  }
+
+  .mvv-slide-box {
+    padding: 0 30px;
+  }
+
+  .mvv-foto-circulo {
+    width: 220px;
+    height: 220px;
+  }
+
+  .card-carrusel,
+  .card-vision,
+  .card-valores {
+    min-height: 300px;
+    padding: 30px 25px 30px 60px;
+  }
+}
+
+/* Celulares */
+
 @media (max-width: 768px) {
+
+  #slider-codersfree .carousel-item {
+    min-height: auto;
+    height: auto;
+    padding: 20px 10px;
+  }
+
   .mvv-slide-box {
     flex-direction: column;
     min-height: auto;
@@ -138,42 +195,12 @@
     text-align: center;
   }
 
-  .carousel-control-prev,
-  .carousel-control-next {
-    display: none;
+  #slider-codersfree .carousel-icon {
+    font-size: 2rem;
   }
 
-
-
-}
-
-/* Tablets */
-@media (max-width: 992px) {
-    
-    #slider-codersfree .carousel-item {
-        min-height: 420px;
-        padding: 40px 50px;
-    }
-
-    #slider-codersfree .card {
-        min-height: 340px;
-    }
-}
-
-/* Celulares */
-
-@media (max-width: 768px) {
-    
-    #slider-codersfree .carousel-item {
-        min-height: 500px;
-        padding: 30px 40px;
-    }
-
-    #slider-codersfree .card {
-        min-height: 440px;
-    }
-
-    #slider-codersfree .carousel-icon {
-        font-size: 2rem;
-    }
+  #slider-codersfree .carousel-control-prev,
+  #slider-codersfree .carousel-control-next {
+    display: none;
+  }
 }
