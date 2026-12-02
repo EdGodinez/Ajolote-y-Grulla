@@ -1,3 +1,11 @@
+body {
+  --color-ondas: var(--lila);
+}
+
+/* Titulares de iniciar sesión y registro */
+.formularios h1 {
+  color: var(--azul-marino-intenso);
+}
 
 .eyebrow-gray {
     padding: .8rem 0;
@@ -18,9 +26,9 @@
 .form-control:focus {
     color: var(--bs-body-color);
     background-color: var(--bs-body-bg);
-    border-color: var(--rosa-coral);
+    border-color: var(--menta);
     outline: 0;
-    box-shadow: 0 0 0 .25rem rgba(245, 168, 195, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(183, 230, 219, 0.5);
 }
 
 @media (min-width: 768px) {
