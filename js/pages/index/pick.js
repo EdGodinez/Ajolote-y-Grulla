@@ -18,7 +18,7 @@ const PICK_DEL_MES = {
 };
 
 const PICK_MEDIA = {
-  image: ({ src }, alt) => `
+  image: (src , alt) => `
     <img src="${src}" alt="${alt}" class="pick-media" loading="lazy" />`,
 
   video: ({ src, poster }) => `
@@ -34,9 +34,11 @@ const PICK_MEDIA = {
  * @export
  * @returns {void} No retorna ningún valor.
  */
-export function renderPickOfTheMonth() {
+export function renderPickOfTheMonth(productos) {
   const pickSection = document.getElementById("pickSection");
-  const producto = productos.find(({ id }) => id === PICK_DEL_MES.productId);
+  const producto = productos.find((p) => p.id === PICK_DEL_MES.productId);
+
+  console.log(producto)
   if (!pickSection || !producto) return;
 
   const { title, media } = PICK_DEL_MES;
@@ -44,26 +46,19 @@ export function renderPickOfTheMonth() {
   pickSection.innerHTML = `
     <div class="row align-items-center g-4 g-lg-5">
       <div class="col-12 col-lg-5">
-        ${renderSectionHeader({ eyebrow: "NUESTRO PICK DEL MES", title })}
-        <p class="pick-text fw-bold">${producto.description}</p>
-        <p class="pick-text fw-bold">${producto.detail}</p>
-        <p class="producto-precio">${formatearPrecio(producto.price)}</p>
+        ${renderSectionHeader( { eyebrow: "NUESTRO PICK DEL MES", title: producto.nombre })}
+        <p class="pick-text fw-bold">${producto.descripcion}</p>
+        <p class="producto-precio">${formatearPrecio(producto.precio)}</p>
         <div class="d-flex flex-wrap gap-3 mt-2">
           <button type="button" data-id="${producto.id}" class="btn-agregar-carrito w-auto px-4">
             <i class="bi bi-bag-plus" aria-hidden="true"></i>
             Agregar al carrito
           </button>
-          <button type="button" class="btn btn-secondary rounded-pill px-4 btn-ver-detalle">
-            Ver más
-          </button>
         </div>
       </div>
       <div class="col-12 col-lg-7">
-        ${PICK_MEDIA[media.type](media, producto.productName)}
+        ${PICK_MEDIA["image"](producto.image_url, producto.nombre)}
       </div>
     </div>`;
 
-  pickSection
-    .querySelector(".btn-ver-detalle")
-    .addEventListener("click", () => abreDetalle(producto.id));
 }
