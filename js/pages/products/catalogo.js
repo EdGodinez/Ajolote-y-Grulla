@@ -1,16 +1,8 @@
-import { productos } from "./products.js";
-import { abreDetalle } from "./productoDetalle.js";
 import { formatearPrecio } from "../../utils/formatoPrecio.js";
+import { obtenerProductos } from "../../services/productoService.js";
+import { abreDetalle } from "./productoDetalle.js";
 
-const productosGuardados = JSON.parse(
-  localStorage.getItem("productosAgregados") || "[]",
-);
-
-productosGuardados.forEach((producto) => {
-  if (!productos.some((p) => Number(p.id) === Number(producto.id))) {
-    productos.push(producto);
-  }
-});
+let productos = [];
 
 const TODOS = "Todos";
 
@@ -51,17 +43,18 @@ function crearTarjeta(producto) {
         data-id="${producto.id}">
 
         <div class="producto-etiquetas">
-          ${crearEtiquetas(producto.characteristics)}
+          ${crearEtiquetas(producto.caracteristicas.flatMap((c) => ((c.nombre))))}
         </div>
 
         <div class="producto-imagen">
-          <img src="${producto.img}" alt="${producto.productName}" loading="lazy">
+          <img src="${producto.image_url}" alt="${producto.nombre}" loading="lazy">
         </div>
 
         <div class="producto-info">
-          <h3 class="producto-nombre">${producto.productName}</h3>
-          <p class="producto-descripcion">${producto.description}</p>
-          <p class="producto-precio">${formatearPrecio(producto.price)}</p>
+          <h3 class="producto-nombre">${producto.nombre}</h3>
+          <p class="producto-descripcion">${producto.descripcion}</p>
+          <p class="producto-precio">$ ${formatearPrecio(producto.precio)}</p>
+
           <div class="producto-acciones">
             <button type="button" class="btn btn-primary rounded-pill py-3 mb-1" data-id="${producto.id}">
               <i class="bi bi-bag-plus"></i>
@@ -77,6 +70,7 @@ function crearTarjeta(producto) {
 
 // Genera un grupo de botones de filtro; sirve para categorías y características
 function crearFiltros(contenedor, opciones, claseFiltro, alSeleccionar) {
+  contenedor.innerHTML = "";
   [TODOS, ...opciones].forEach((opcion) => {
     const boton = document.createElement("button");
     const esTodos = opcion === TODOS;
@@ -133,13 +127,6 @@ export function initCatalogo() {
   let categoriaActiva = TODOS;
   let caracteristicaActiva = TODOS;
 
-  const categorias = [
-    ...new Set(productos.map((producto) => producto.category)),
-  ];
-  const characteristics = [
-    ...new Set(productos.flatMap((producto) => producto.characteristics)),
-  ];
-
   function mostrarProductos(lista) {
     contenedor.innerHTML = lista.map(crearTarjeta).join("");
     mensaje.classList.toggle("d-none", lista.length > 0);
@@ -149,20 +136,22 @@ export function initCatalogo() {
     const texto = normalizarTexto(buscador.value);
 
     const productosFiltrados = productos.filter((producto) => {
+      const caracteristicasProducto = producto.caracteristicas.flatMap((c) => ((c.nombre)));
+
       const coincideCategoria =
-        categoriaActiva === TODOS || producto.category === categoriaActiva;
+        categoriaActiva === TODOS || producto.categoria.nombre === categoriaActiva;
 
       const coincideCaracteristica =
         caracteristicaActiva === TODOS ||
-        producto.characteristics.includes(caracteristicaActiva);
-
+        caracteristicasProducto.includes(caracteristicaActiva);
+        
       const textoProducto = normalizarTexto(
         [
-          producto.productName,
-          producto.brand,
-          producto.description,
-          producto.detail,
-          ...producto.characteristics,
+          producto.nombre,
+          producto.marca,
+          producto.descripcion,
+          producto.detalle.nombre,
+          ...caracteristicasProducto,
         ].join(" "),
       );
 
@@ -176,26 +165,6 @@ export function initCatalogo() {
     mostrarProductos(productosFiltrados);
   }
 
-  crearFiltros(
-    filtrosCategorias,
-    categorias,
-    "filtro-categoria",
-    (categoria) => {
-      categoriaActiva = categoria;
-      filtrarProductos();
-    },
-  );
-
-  crearFiltros(
-    filtrosCharacteristics,
-    characteristics,
-    "filtro-caracteristica",
-    (caracteristica) => {
-      caracteristicaActiva = caracteristica;
-      filtrarProductos();
-    },
-  );
-
   contenedor.addEventListener("click", (e) => {
     if (e.target.closest(".btn-primary")) return;
 
@@ -205,13 +174,45 @@ export function initCatalogo() {
 
     e.preventDefault();
     const productId = Number(tarjeta.dataset.id);
-    abreDetalle(productId);
+    abreDetalle(productos.find((prod) => prod.id == productId));
   });
 
-  activarFiltroDesdeUrl(filtrosCategorias, "categoria");
-  activarFiltroDesdeUrl(filtrosCharacteristics, "caracteristica");
+  obtenerProductos((prod) => {
+    productos = prod;
 
-  buscador.addEventListener("input", filtrarProductos);
+    const categorias = [
+      ...new Set(productos.flatMap((p) => p.categoria.nombre)),
+    ];
+    const characteristics = [
+      ...new Set(productos.flatMap((p) => (p.caracteristicas.map((c) => (c.nombre)))
+    )),
+    ];
 
-  filtrarProductos();
+    crearFiltros(
+      filtrosCategorias,
+      categorias,
+      "filtro-categoria",
+      (categoria) => {
+        categoriaActiva = categoria;
+        filtrarProductos();
+      },
+    );
+
+    crearFiltros(
+      filtrosCharacteristics,
+      characteristics,
+      "filtro-caracteristica",
+      (caracteristica) => {
+        caracteristicaActiva = caracteristica;
+        filtrarProductos();
+      },
+    );
+
+    activarFiltroDesdeUrl(filtrosCategorias, "categoria");
+    activarFiltroDesdeUrl(filtrosCharacteristics, "caracteristica");
+
+    buscador.addEventListener("input", filtrarProductos);
+
+    filtrarProductos();
+  });
 }
