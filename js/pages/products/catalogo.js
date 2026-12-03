@@ -1,6 +1,5 @@
 import { productos } from "./products.js";
 import { abreDetalle } from "./productoDetalle.js";
-import { formatearPrecio } from "../../utils/formatoPrecio.js";
 
 const productosGuardados = JSON.parse(
   localStorage.getItem("productosAgregados") || "[]",
@@ -61,7 +60,8 @@ function crearTarjeta(producto) {
         <div class="producto-info">
           <h3 class="producto-nombre">${producto.productName}</h3>
           <p class="producto-descripcion">${producto.description}</p>
-          <p class="producto-precio">${formatearPrecio(producto.price)}</p>
+          <p class="producto-precio">$${producto.price} MXN</p>
+
           <div class="producto-acciones">
             <button type="button" class="btn btn-primary rounded-pill py-3 mb-1" data-id="${producto.id}">
               <i class="bi bi-bag-plus"></i>
@@ -214,4 +214,5 @@ export function initCatalogo() {
   buscador.addEventListener("input", filtrarProductos);
 
   filtrarProductos();
+
 }
