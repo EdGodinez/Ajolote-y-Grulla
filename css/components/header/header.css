@@ -100,12 +100,29 @@ nav .nav-item .activo {
    3. CARRITO DE COMPRAS
    ========================= */
 
-#carritoCompra {
+.carritoCompra {
     background-color: var(--menta);
+    color: var(--azul-marino-intenso);
+    transition: background-color 0.2s ease;
 }
 
-#carritoCompra i {
+.carritoCompra i {
     color: var(--azul-marino-intenso);
+}
+
+.carritoCompra:hover {
+    background-color: var(--menta);
+    color: var(--azul-marino-intenso);
+}
+
+.carritoCompra:hover i {
+    color: var(--azul-marino-intenso);
+}
+
+.carritoCompra:hover {
+    background-color: var(--menta);
+    color: var(--azul-marino-intenso);
+    filter: brightness(0.92);
 }
 
 
@@ -308,4 +325,31 @@ header #offcanvasMenu .navbar-nav {
         color: var(--blanco-calido);
         background-color: rgba(255, 255, 255, 0.08);
     }
+}
+
+/*  CONTADOR DE ARTÍCULOS DEL CARRITO */
+
+.contador-carrito {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    background-color: var(--rosa-coral-oscuro);
+    color: #ffffff;
+
+    font-family: var(--fuente-contenido);
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    border: 2px solid var(--azul-marino-intenso);
+    border-radius: 50px;
+    line-height: 1;
 }
