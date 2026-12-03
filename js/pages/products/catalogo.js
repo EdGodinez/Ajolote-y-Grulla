@@ -47,7 +47,7 @@ function crearEtiquetas(characteristics) {
 function crearTarjeta(producto) {
   return `
     <div class="col-6 col-md-4 col-lg-3">
-      <a class="btn card border-0 rounded-5 p-3 h-100"      
+      <a class="btn card border-0 rounded-5 p-3 h-100"
         data-id="${producto.id}">
 
         <div class="producto-etiquetas">
@@ -63,7 +63,7 @@ function crearTarjeta(producto) {
           <p class="producto-descripcion">${producto.description}</p>
           <p class="producto-precio">${formatearPrecio(producto.price)}</p>
           <div class="producto-acciones">
-            <button type="button" class="btn btn-primary rounded-pill py-3 mb-1" data-id="${producto.id}">
+            <button type="button" class="btn btn-primary rounded-pill py-3 mb-1 btn-agregar-carrito" data-id="${producto.id}">
               <i class="bi bi-bag-plus"></i>
               Agregar al carrito
             </button>

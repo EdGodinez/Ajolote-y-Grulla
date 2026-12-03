@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra | Ajolote &amp; Grulla</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/pages/checkout/checkout.css">
+</head>
+<body class="pt-5 background-ondas">
+    <header id="header"></header>
+<main id="checkout-page" class="checkout-page">
+
+    <div class="container py-5">
+
+        <!-- Encabezado -->
+        <div id="checkout-encabezado" class="checkout-encabezado mb-4">
+
+            <div>
+                <span class="checkout-etiqueta">
+                    — FINALIZA TU PEDIDO
+                </span>
+
+                <h1>Finalizar compra</h1>
+
+                <p>
+                    Revisa tu información y completa
+                    los datos de pago.
+                </p>
+            </div>
+
+            <a href="./carrito.html"
+               class="btn btn-regresar-carrito">
+
+                <i class="bi bi-arrow-left me-2"></i>
+                Volver al carrito
+
+            </a>
+
+        </div>
+
+
+        <!-- Estado de carga -->
+        <section id="checkout-cargando"
+                 class="checkout-panel text-center py-5"
+                 aria-live="polite">
+
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">
+                    Cargando...
+                </span>
+            </div>
+
+            <p class="mt-3 mb-0">
+                Estamos preparando tu pedido...
+            </p>
+
+        </section>
+
+
+        <!-- Estado de error -->
+        <section id="checkout-error"
+                 class="checkout-panel text-center py-5 d-none">
+
+            <i class="bi bi-exclamation-circle checkout-icono-estado"></i>
+
+            <h2>No pudimos cargar tu pedido</h2>
+
+            <p id="checkout-error-mensaje">
+                Intenta nuevamente.
+            </p>
+
+            <button type="button"
+                    id="btn-reintentar-checkout"
+                    class="btn btn-checkout">
+
+                Reintentar
+
+            </button>
+
+        </section>
+
+
+        <!-- Estado de carrito vacío -->
+        <section id="checkout-vacio"
+                 class="checkout-panel text-center py-5 d-none">
+
+            <i class="bi bi-cart-x checkout-icono-estado"></i>
+
+            <h2>Tu carrito está vacío</h2>
+
+            <p>
+                Agrega productos antes de finalizar tu compra.
+            </p>
+
+            <a href="./products.html"
+               class="btn btn-checkout">
+
+                Explorar catálogo
+
+            </a>
+
+        </section>
+
+
+        <!-- Contenido principal -->
+        <div id="checkout-contenido" class="row g-4 d-none">
+
+            <!-- Columna izquierda -->
+            <div class="col-12 col-lg-7">
+
+                <!-- Información del comprador -->
+                <section class="checkout-panel mb-4">
+
+                    <h2 class="checkout-titulo-panel">
+                        <i class="bi bi-person-circle"></i>
+                        Información del comprador
+                    </h2>
+
+                    <hr>
+
+                    <div class="checkout-dato">
+
+                        <i class="bi bi-person"></i>
+
+                        <div>
+                            <span>Nombre completo</span>
+                            <p id="comprador-nombre">—</p>
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-dato">
+
+                        <i class="bi bi-envelope"></i>
+
+                        <div>
+                            <span>Correo electrónico</span>
+                            <p id="comprador-email">—</p>
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-dato">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                        <div>
+                            <span>Dirección de entrega</span>
+                            <p id="comprador-direccion">—</p>
+                        </div>
+
+                    </div>
+
+                    <div id="checkout-sin-direccion"
+                         class="alert alert-warning d-none mb-3">
+
+                        No tienes una dirección de entrega registrada.
+
+                    </div>
+
+                    <hr>
+
+                    <small class="checkout-texto-secundario">
+
+                        <i class="bi bi-info-circle me-1"></i>
+
+                        Información recuperada de tu cuenta.
+
+                    </small>
+
+                </section>
+
+
+                <!-- Formulario de pago -->
+                <section class="checkout-panel">
+
+                    <h2 class="checkout-titulo-panel">
+                        <i class="bi bi-credit-card"></i>
+                        Información de pago
+                    </h2>
+
+                    <hr>
+
+                    <form id="form-pago" autocomplete="off" novalidate>
+
+                        <!-- Titular -->
+                        <div class="mb-3">
+
+                            <label for="pago-titular"
+                                   class="form-label">
+
+                                Nombre del titular
+
+                            </label>
+
+                            <input type="text"
+                                   id="pago-titular"
+                                   class="form-control"
+                                   placeholder="Nombre del titular"
+                                   maxlength="100"
+                                   required>
+
+                            <div class="invalid-feedback">
+                                Ingresa un nombre válido.
+                            </div>
+
+                        </div>
+
+
+                        <!-- Número de tarjeta -->
+                        <div class="mb-3">
+
+                            <label for="pago-tarjeta"
+                                   class="form-label">
+
+                                Número de tarjeta
+
+                            </label>
+
+                            <input type="text"
+                                   id="pago-tarjeta"
+                                   class="form-control"
+                                   placeholder="0000 0000 0000 0000"
+                                   inputmode="numeric"
+                                   maxlength="19"
+                                   required>
+
+                            <div class="invalid-feedback">
+                                Ingresa una tarjeta ficticia válida.
+                            </div>
+
+                        </div>
+
+
+                        <div class="row g-3">
+
+                            <!-- Vencimiento -->
+                            <div class="col-6">
+
+                                <label for="pago-vencimiento"
+                                       class="form-label">
+
+                                    Vencimiento
+
+                                </label>
+
+                                <input type="text"
+                                       id="pago-vencimiento"
+                                       class="form-control"
+                                       placeholder="MM/AA"
+                                       inputmode="numeric"
+                                       maxlength="5"
+                                       required>
+
+                                <div class="invalid-feedback">
+                                    Ingresa una fecha válida.
+                                </div>
+
+                            </div>
+
+
+                            <!-- CVV -->
+                            <div class="col-6">
+
+                                <label for="pago-cvv"
+                                       class="form-label">
+
+                                    CVV
+
+                                </label>
+
+                                <input type="password"
+                                       id="pago-cvv"
+                                       class="form-control"
+                                       placeholder="000"
+                                       inputmode="numeric"
+                                       maxlength="3"
+                                       required>
+
+                                <div class="invalid-feedback">
+                                    Ingresa tres dígitos.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                    <div class="checkout-aviso mt-4">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        <small>
+                            Este es un pago simulado con fines
+                            académicos. Utiliza únicamente datos
+                            ficticios.
+                        </small>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Columna derecha -->
+            <div class="col-12 col-lg-5">
+
+                <section class="checkout-panel checkout-resumen">
+
+                    <h2 class="checkout-titulo-panel">
+                        <i class="bi bi-bag-check"></i>
+                        Resumen del pedido
+                    </h2>
+
+                    <hr>
+
+
+                    <!-- Productos dinámicos -->
+                    <div id="checkout-lista-productos"></div>
+
+
+                    <!-- Subtotal -->
+                    <div class="checkout-fila">
+
+                        <span>
+                            Subtotal
+                            (<span id="checkout-cantidad">0</span>
+                            artículos)
+                        </span>
+
+                        <span id="checkout-subtotal">
+                            0.00 MXN
+                        </span>
+
+                    </div>
+
+
+                    <!-- Envío -->
+                    <div class="checkout-fila">
+
+                        <span>
+                            <i class="bi bi-truck me-1"></i>
+                            Envío
+                        </span>
+
+                        <span id="checkout-envio">
+                            0.00 MXN
+                        </span>
+
+                    </div>
+
+                    <hr>
+
+
+                    <!-- Total -->
+                    <div class="checkout-fila checkout-total">
+
+                        <strong>Total a pagar</strong>
+
+                        <strong id="checkout-total">
+                            0.00 MXN
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Botón de pago -->
+                    <button type="submit"
+                            form="form-pago"
+                            id="btn-pagar"
+                            class="btn btn-checkout w-100 mt-3"
+                            disabled>
+
+                        <i class="bi bi-lock me-2"></i>
+                        Pagar
+
+                    </button>
+
+                    <p class="checkout-texto-secundario
+                              text-center mt-3 mb-0">
+
+                        <i class="bi bi-shield-check me-1"></i>
+
+                        Compra de demostración
+
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- Confirmación del pedido -->
+        <section id="checkout-exitoso"
+                 class="checkout-panel checkout-confirmacion d-none">
+
+            <div class="checkout-icono-exitoso">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+            </div>
+
+            <h2>¡Pedido realizado!</h2>
+
+            <p>
+                Gracias por comprar en Ajolote & Grulla.
+            </p>
+
+            <p class="checkout-texto-secundario">
+
+                Tu compra se ha completado correctamente.
+
+            </p>
+
+            <div class="checkout-detalles-pedido">
+
+                <div class="checkout-fila">
+
+                    <span>Pedido de demostración</span>
+
+                    <strong id="confirmacion-pedido">—</strong>
+
+                </div>
+
+                <div class="checkout-fila">
+
+                    <span>Comprador</span>
+
+                    <strong id="confirmacion-comprador">—</strong>
+
+                </div>
+
+                <div class="checkout-fila">
+
+                    <span>Artículos</span>
+
+                    <strong id="confirmacion-cantidad">0</strong>
+
+                </div>
+
+                <div class="checkout-fila">
+
+                    <span>Subtotal</span>
+
+                    <strong id="confirmacion-subtotal">—</strong>
+
+                </div>
+
+                <div class="checkout-fila">
+
+                    <span>Envío</span>
+
+                    <strong id="confirmacion-envio">—</strong>
+
+                </div>
+
+                <hr>
+
+                <div class="checkout-fila checkout-total">
+
+                    <strong>Total</strong>
+
+                    <strong id="confirmacion-total">—</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="mt-4">
+
+                <a href="./products.html"
+                   class="btn btn-checkout">
+
+                    Seguir comprando
+                    <i class="bi bi-arrow-right ms-2"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+    <footer id="footer"></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
