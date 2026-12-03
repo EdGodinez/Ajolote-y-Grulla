@@ -1,6 +1,9 @@
-# 🦎🕊️ Ajolote y Grulla
+# Ajolote y Grulla
 
 E-commerce de papelería japonesa en México.
+
+> **Este es el repositorio del frontend** (HTML, CSS, JavaScript y Bootstrap).
+> El backend (API REST con Java, Spring Boot y MySQL) está en su propio repositorio: **[Ajolote-y-Grulla-Backend](https://github.com/aalecarvajal/Ajolote-y-Grulla-Backend)**.
 
 ![Estado](https://img.shields.io/badge/estado-en%20desarrollo-yellow)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
@@ -10,7 +13,7 @@ E-commerce de papelería japonesa en México.
 
 ---
 
-## 📖 Descripción
+## Descripción
 
 **Ajolote y Grulla** es una tienda en línea especializada en papelería japonesa: artículos en tendencia, piezas de diseñadores independientes y productos ganadores de los **Japanese Stationery Awards**.
 
@@ -20,9 +23,16 @@ La papelería japonesa es difícil de conseguir en México: muchas marcas son pe
 
 Proyecto integrador del curso **Desarrollador Java Full Stack** de Generation México.
 
+### Repositorios del proyecto
+
+| Parte | Repositorio |
+|---|---|
+| Frontend (este repositorio) | [EdGodinez/Ajolote-y-Grulla](https://github.com/EdGodinez/Ajolote-y-Grulla) |
+| Backend | [aalecarvajal/Ajolote-y-Grulla-Backend](https://github.com/aalecarvajal/Ajolote-y-Grulla-Backend) |
+
 ---
 
-## 👩‍💻 Developers 
+## Developers
 
 | Integrante | GitHub |
 |---|---|
@@ -38,7 +48,7 @@ Proyecto integrador del curso **Desarrollador Java Full Stack** de Generation M�
 
 ---
 
-## 🛠️ Tecnologías
+## Tecnologías
 
 | Frontend | Backend | Base de datos | Control de versiones | Herramientas |
 |---|---|---|---|---|
@@ -46,12 +56,12 @@ Proyecto integrador del curso **Desarrollador Java Full Stack** de Generation M�
 | CSS3 | Spring Boot | MySQL Workbench | GitHub | IntelliJ IDEA |
 | JavaScript (ES Modules) | Spring Data JPA | | GitHub Projects | Postman |
 | Bootstrap 5.3 | Spring Security | | | Figma / Canva |
-| Bootstrap Icons · Boxicons | Maven | | | Trello / Jira |
+| Bootstrap Icons · Boxicons | Gradle | | | Trello / Jira |
 
 
 ---
 
-## 🧩 Componentes
+## Componentes
 
 El sitio está construido con **componentes reutilizables en JavaScript**: cada uno es una función `render...()` que inserta su HTML en un contenedor de la página. Así, el encabezado y el pie de página se escriben una sola vez y se usan en todas las páginas.
 
@@ -74,34 +84,34 @@ El sitio está construido con **componentes reutilizables en JavaScript**: cada 
 
 ---
 
-## ✨ Características
+## Características
 
 ### Disponibles (frontend)
 
-- ✅ Diseño **responsivo** con Bootstrap 5 (escritorio, tablet y móvil).
-- ✅ Encabezado y pie de página reutilizables, con navegación que marca la página actual.
-- ✅ Página de inicio con hero, categorías y productos destacados.
-- ✅ **Catálogo** generado dinámicamente desde un arreglo de productos de muestra.
-- ✅ **Filtros** por categoría y por características del producto.
-- ✅ Tarjetas de producto con etiquetas, precio y botones de acción.
-- ✅ Página **Nosotros** con historia, carrusel y tarjetas del equipo (enlaces a GitHub y LinkedIn).
-- ✅ **Formulario de contacto** funcional mediante Formspree, con mensajes de éxito o error.
-- ✅ Formulario para **agregar productos** con validaciones (en progreso).
-- ✅ Enlaces a redes sociales: Facebook, Instagram, TikTok y X.
+- Diseño **responsivo** con Bootstrap 5 (escritorio, tablet y móvil).
+- Encabezado y pie de página reutilizables, con navegación que marca la página actual.
+- Página de inicio con hero, categorías y productos destacados.
+- **Catálogo** generado dinámicamente desde un arreglo de productos de muestra.
+- **Filtros** por categoría y por características del producto.
+- Tarjetas de producto con etiquetas, precio y botones de acción.
+- Página **Nosotros** con historia, carrusel y tarjetas del equipo (enlaces a GitHub y LinkedIn).
+- **Formulario de contacto** funcional mediante Formspree, con mensajes de éxito o error.
+- Formulario para **agregar productos** con validaciones (en progreso).
+- Enlaces a redes sociales: Facebook, Instagram, TikTok y X.
 
 ### Próximamente
 
-- ⏳ Búsqueda de productos por nombre.
-- ⏳ Página de detalle de producto con ficha editorial.
-- ⏳ Carrito de compras y checkout con pago simulado.
-- ⏳ Registro, inicio de sesión y sección "Mi cuenta".
-- ⏳ Calificaciones con estrellas y reseñas.
-- ⏳ Panel de administración (productos, pedidos, usuarios y reseñas).
-- ⏳ Chatbot recomendador que perfila los gustos del usuario.
+- Búsqueda de productos por nombre.
+- Página de detalle de producto con ficha editorial.
+- Carrito de compras y checkout con pago simulado.
+- Registro, inicio de sesión y sección "Mi cuenta".
+- Calificaciones con estrellas y reseñas.
+- Panel de administración (productos, pedidos, usuarios y reseñas).
+- Chatbot recomendador que perfila los gustos del usuario.
 
 ---
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```
 Ajolote-y-Grulla/
@@ -152,11 +162,11 @@ Ajolote-y-Grulla/
 
 ### Backend
 
-> ⏳ **Pendiente.** Aquí se documentará la estructura del proyecto Spring Boot (entidades, repositorios, servicios, controladores) y el modelo de la base de datos MySQL.
+La estructura del proyecto Spring Boot (entidades, repositorios, servicios y controladores) y el modelo de la base de datos MySQL viven en el [repositorio del backend](https://github.com/aalecarvajal/Ajolote-y-Grulla-Backend).
 
 ---
 
-## ⚙️ Instalación
+## Instalación
 
 ### Requisitos
 
@@ -180,17 +190,17 @@ Ajolote-y-Grulla/
    ```
 4. Da clic derecho sobre `index.html` → **Open with Live Server**.
 
-> ⚠️ **Importante:** el proyecto usa módulos de JavaScript (`type="module"`), que el navegador bloquea si abres el HTML con doble clic (`file://`). Por eso hay que abrirlo con un servidor local como Live Server.
+> **Importante:** el proyecto usa módulos de JavaScript (`type="module"`), que el navegador bloquea si abres el HTML con doble clic (`file://`). Por eso hay que abrirlo con un servidor local como Live Server.
 
 Bootstrap, Bootstrap Icons y Boxicons se cargan desde CDN, así que no hay que instalar dependencias.
 
 ### Backend y base de datos
 
-> ⏳ **Pendiente.** Aquí se agregarán los requisitos (JDK, Maven, MySQL), la creación de la base de datos, la configuración de `application.properties` y cómo levantar el servidor de Spring Boot.
+Para levantar la API (JDK, Gradle y MySQL) consulta el [repositorio del backend](https://github.com/aalecarvajal/Ajolote-y-Grulla-Backend).
 
 ---
 
-## 🚀 Uso
+## Uso
 
 1. Navega desde el encabezado entre **Inicio**, **Catálogo**, **Nosotros** y **Contacto**.
 2. En el **Catálogo**, usa los botones de filtro para ver productos por categoría o característica; el botón **Todos** reinicia el filtro.
@@ -199,11 +209,11 @@ Bootstrap, Bootstrap Icons y Boxicons se cargan desde CDN, así que no hay que i
 
 ### Uso con backend
 
-> ⏳ **Pendiente.** Aquí se documentarán los endpoints de la API REST, el registro e inicio de sesión, el flujo de compra y el acceso al panel de administración.
+Los endpoints de la API REST que consume este frontend están definidos en el [repositorio del backend](https://github.com/aalecarvajal/Ajolote-y-Grulla-Backend).
 
 ---
 
-## 🌿 Flujo de trabajo con Git
+## Flujo de trabajo con Git
 
 - `main`: versión estable del proyecto.
 - `develop`: rama de integración donde se juntan las funcionalidades.
