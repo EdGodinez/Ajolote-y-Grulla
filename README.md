@@ -90,7 +90,6 @@ El sitio está construido con **componentes reutilizables en JavaScript**: cada 
 | Iniciar sesión | Formulario de inicio de sesión y formulario de registro, con cambio entre ambos en móvil |
 | Recuperar contraseña | Formulario para solicitar el correo de recuperación y formulario de nueva contraseña |
 | Agregar producto | Formulario de alta de productos con validaciones |
-| Quiz | Preguntas para descubrir si eres Ajolote o Grulla, con resultado y animación de confeti |
 
 ---
 
@@ -109,7 +108,6 @@ El sitio está construido con **componentes reutilizables en JavaScript**: cada 
 - **Inicio de sesión y registro** con validaciones en tiempo real. La sesión se guarda en `sessionStorage` y se puede cerrar.
 - **Recuperación de contraseña** por correo y formulario para definir una contraseña nueva.
 - **Chatbot** que responde preguntas sobre la tienda a través del backend.
-- **Quiz** "¿Eres Ajolote o Grulla?".
 - Página **Nosotros** con historia, carrusel y tarjetas del equipo (enlaces a GitHub y LinkedIn).
 - **Formulario de contacto** mediante Formspree, con mensajes de éxito o error.
 - Formulario para **agregar productos** con validaciones (por ahora se guardan en `localStorage`).
@@ -141,7 +139,6 @@ Ajolote-y-Grulla/
 ├── recoveryPassword.html       # Recuperar contraseña
 ├── cambiarPassword.html        # Nueva contraseña
 ├── agregarProducto.html        # Formulario para agregar productos
-├── quiz.html                   # Quiz "¿Eres Ajolote o Grulla?"
 │
 ├── assets/                     # Imágenes y videos del sitio
 │   ├── logos/
@@ -155,7 +152,6 @@ Ajolote-y-Grulla/
 │
 ├── css/
 │   ├── style.css               # Estilos globales: paleta, tipografía y clases base
-│   ├── quiz.css                # Estilos del quiz
 │   ├── components/             # Estilos de componentes reutilizables
 │   │   ├── header/
 │   │   ├── footer/
@@ -173,7 +169,6 @@ Ajolote-y-Grulla/
 │
 ├── js/
 │   ├── main.js                 # Punto de entrada: renderiza componentes según la página
-│   ├── quiz.js                 # Lógica del quiz
 │   ├── config/
 │   │   └── api.js              # URL base del backend y función apiRequest()
 │   ├── services/               # Comunicación con la API REST
@@ -207,9 +202,9 @@ Ajolote-y-Grulla/
 └── README.md
 ```
 
-**¿Cómo se conectan las piezas?** Cada página HTML carga Bootstrap, `css/style.css`, su hoja de estilos propia y `js/main.js`. `main.js` siempre dibuja el encabezado, el pie de página y el chatbot, activa el contador del carrito y después revisa qué contenedor existe en la página (por ejemplo `#lista-productos` o `#carrito-page`) para decidir qué componentes de página renderizar. Las páginas de inicio de sesión, registro, recuperación de contraseña y el quiz cargan además su propio script.
+**¿Cómo se conectan las piezas?** Cada página HTML carga Bootstrap, `css/style.css`, su hoja de estilos propia y `js/main.js`. `main.js` siempre dibuja el encabezado, el pie de página y el chatbot, activa el contador del carrito y después revisa qué contenedor existe en la página (por ejemplo `#lista-productos` o `#carrito-page`) para decidir qué componentes de página renderizar. Las páginas de inicio de sesión, registro y recuperación de contraseña cargan además su propio script.
 
-Los datos (productos, carrito y usuarios) se obtienen del backend a través de los archivos de `js/services/`, que usan la URL base definida en `js/config/api.js` (`http://localhost:8080/api`).
+Los datos (productos, carrito y usuarios) se obtienen del backend a través de los archivos de `js/services/`, que usan la URL base definida en `js/config/api.js`.
 
 ### Backend
 
@@ -224,7 +219,7 @@ La estructura del proyecto Spring Boot (entidades, repositorios, servicios y con
 - [Git](https://git-scm.com/)
 - Un navegador actualizado (Chrome, Firefox, Safari o Edge)
 - [Visual Studio Code](https://code.visualstudio.com/) con la extensión **Live Server** (recomendado)
-- El [backend](https://github.com/aalecarvajal/Ajolote-y-Grulla-Backend) corriendo en `http://localhost:8080` para que funcionen el catálogo, el carrito, el checkout y el chatbot
+- El [backend](https://github.com/aalecarvajal/Ajolote-y-Grulla-Backend) disponible, ya que de él dependen el catálogo, el carrito, el checkout y el chatbot
 
 ### Pasos (frontend)
 
@@ -248,7 +243,7 @@ Bootstrap, Bootstrap Icons y Boxicons se cargan desde CDN, así que no hay que i
 
 ### Backend y base de datos
 
-Para levantar la API (JDK 21, Gradle y MySQL) consulta el [repositorio del backend](https://github.com/aalecarvajal/Ajolote-y-Grulla-Backend). La URL base que usa el frontend está en `js/config/api.js`; si el backend corre en otra dirección, solo hay que cambiarla ahí.
+Para levantar la API (JDK 21, Gradle y MySQL) consulta el [repositorio del backend](https://github.com/aalecarvajal/Ajolote-y-Grulla-Backend). La URL base que usa el frontend está en `js/config/api.js`: es el único lugar que hay que cambiar para apuntar al servidor donde esté publicado el backend.
 
 ---
 
@@ -261,7 +256,6 @@ Para levantar la API (JDK 21, Gradle y MySQL) consulta el [repositorio del backe
 5. Abre el **chatbot** desde el botón flotante para hacer preguntas sobre la tienda.
 6. En **Contacto**, llena el formulario y envíalo; verás un mensaje de confirmación.
 7. Para registrar un producto nuevo, entra a `agregarProducto.html` desde el botón del catálogo y completa el formulario.
-8. Para hacer el quiz, abre `quiz.html`.
 
 ### Endpoints que usa el frontend
 
