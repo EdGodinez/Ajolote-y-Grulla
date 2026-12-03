@@ -116,49 +116,85 @@ El sitio está construido con **componentes reutilizables en JavaScript**: cada 
 ```
 Ajolote-y-Grulla/
 ├── index.html                  # Inicio
-├── products.html               # Catálogo
+├── products.html               # Catálogo y detalle de producto
 ├── about.html                  # Nosotros
 ├── contact.html                # Contacto
+├── carrito.html                # Carrito de compras
+├── checkout.html               # Finalizar compra
+├── login.html                  # Inicio de sesión y registro
+├── registro.html               # Registro de usuario
+├── recoveryPassword.html       # Recuperar contraseña
+├── cambiarPassword.html        # Nueva contraseña
 ├── agregarProducto.html        # Formulario para agregar productos
+├── quiz.html                   # Quiz "¿Eres Ajolote o Grulla?"
 │
-├── assets/                     # Imágenes del sitio
+├── assets/                     # Imágenes y videos del sitio
 │   ├── logos/
 │   ├── productos/
 │   ├── team-photos/
 │   ├── about-hero/
 │   ├── about-carrusel/
 │   ├── footer/
-│   └── images/
+│   ├── images/
+│   └── videos_axo/             # Videos de la mascota
 │
 ├── css/
 │   ├── style.css               # Estilos globales: paleta, tipografía y clases base
-│   ├── components/             # Estilos de componentes globales
-│   │   ├── header/header.css
-│   │   └── footer/footer.css
+│   ├── quiz.css                # Estilos del quiz
+│   ├── components/             # Estilos de componentes reutilizables
+│   │   ├── header/
+│   │   ├── footer/
+│   │   ├── chatbot/
+│   │   └── detalle-producto/
 │   └── pages/                  # Estilos específicos de cada página
 │       ├── home/
 │       ├── products/
 │       ├── about/
 │       ├── contact/
+│       ├── carrito/
+│       ├── checkout/
+│       ├── login/
 │       └── agregarProducto/
 │
 ├── js/
 │   ├── main.js                 # Punto de entrada: renderiza componentes según la página
+│   ├── quiz.js                 # Lógica del quiz
+│   ├── config/
+│   │   └── api.js              # URL base del backend y función apiRequest()
+│   ├── services/               # Comunicación con la API REST
+│   │   ├── apiConfig.js
+│   │   ├── productoService.js
+│   │   ├── carritoService.js
+│   │   └── usuarioService.js
+│   ├── utils/
+│   │   └── formatoPrecio.js    # Formato de precios en pesos mexicanos
 │   ├── components/             # Componentes globales
 │   │   ├── header.js
-│   │   └── footer.js
+│   │   ├── footer.js
+│   │   ├── chatbot.js
+│   │   ├── agregarAlCarrito.js
+│   │   ├── contadorCarrito.js
+│   │   └── notificacionesCarrito.js
 │   └── pages/                  # Lógica y componentes de cada página
 │       ├── index/
-│       ├── products/           # products.js (datos) y catalogo.js (render y filtros)
+│       ├── products/           # catalogo.js (render y filtros) y productoDetalle.js
 │       ├── about/
 │       ├── contact/
+│       ├── carrito/
+│       ├── checkout/           # Render del resumen y validaciones de pago
+│       ├── login/              # Inicio de sesión, registro y manejo de sesión
+│       ├── recovery-password/
 │       └── agregarProducto/
 │
+├── DB/                         # Scripts SQL (create.sql, insert.sql) y diagrama de MySQL Workbench
+├── postman/ · .postman/        # Configuración del workspace de Postman
 ├── .gitignore
 └── README.md
 ```
 
-**¿Cómo se conectan las piezas?** Cada página HTML carga Bootstrap, `css/style.css`, su hoja de estilos propia y `js/main.js`. `main.js` siempre dibuja el encabezado y el pie de página, y después revisa qué contenedor existe en la página (por ejemplo `#lista-productos`) para decidir qué componentes de página renderizar.
+**¿Cómo se conectan las piezas?** Cada página HTML carga Bootstrap, `css/style.css`, su hoja de estilos propia y `js/main.js`. `main.js` siempre dibuja el encabezado, el pie de página y el chatbot, activa el contador del carrito y después revisa qué contenedor existe en la página (por ejemplo `#lista-productos` o `#carrito-page`) para decidir qué componentes de página renderizar. Las páginas de inicio de sesión, registro, recuperación de contraseña y el quiz cargan además su propio script.
+
+Los datos (productos, carrito y usuarios) se obtienen del backend a través de los archivos de `js/services/`, que usan la URL base definida en `js/config/api.js` (`http://localhost:8080/api`).
 
 ### Backend
 
