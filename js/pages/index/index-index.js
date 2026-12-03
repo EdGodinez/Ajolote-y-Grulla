@@ -4,21 +4,23 @@ import { renderPickOfTheMonth } from "./pick.js";
 import { renderCategories } from "./categories.js";
 import { renderIndexAboutUs } from "./about-us.js";
 
-export function renderIndex() {
+import { obtenerProductos } from "../../services/productoService.js";
 
+export function renderIndex() {
+  obtenerProductos((productos) => {
     // Renderizar seccion del hero de index
     renderIndexHero();
 
     // Seccion "No sabía que lo necesitaba"
-    renderProducts();
+    renderProducts(productos);
 
     // Seccion del pick del mes
-    renderPickOfTheMonth();
+    renderPickOfTheMonth(productos);
 
     // Seccion de categorias del catalogo
-    renderCategories();
+    renderCategories(productos);
 
     // Renderizamos seccion de About Us
     renderIndexAboutUs();
-
+  });
 }
