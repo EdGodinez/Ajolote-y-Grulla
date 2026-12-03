@@ -1,0 +1,316 @@
+/* ==========================================
+   CHECKOUT - AJOLOTE & GRULLA
+   ========================================== */
+
+.checkout-page {
+    min-height: 75vh;
+    color: var(--azul-marino-intenso);
+}
+
+
+/* ==========================================
+   ENCABEZADO
+   ========================================== */
+
+.checkout-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.checkout-etiqueta {
+    color: var(--rosa-coral-oscuro);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.checkout-encabezado h1 {
+    color: var(--rosa-coral);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 0.5rem 0;
+}
+
+.checkout-encabezado p {
+    margin-bottom: 0;
+    opacity: 0.85;
+}
+
+
+/* ==========================================
+   PANELES
+   ========================================== */
+
+.checkout-panel {
+    background-color: var(--blanco-calido);
+    border-radius: 20px;
+    padding: 1.75rem;
+    border: 1px solid rgba(46, 56, 85, 0.08);
+}
+
+.checkout-titulo-panel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.checkout-titulo-panel i {
+    color: var(--rosa-coral-oscuro);
+    font-size: 1.4rem;
+}
+
+.checkout-panel hr {
+    opacity: 0.15;
+}
+
+
+/* ==========================================
+   INFORMACIÓN DEL COMPRADOR
+   ========================================== */
+
+.checkout-dato {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.checkout-dato > i {
+    font-size: 1.15rem;
+    margin-top: 0.2rem;
+    opacity: 0.7;
+}
+
+.checkout-dato span {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 0.2rem;
+}
+
+.checkout-dato p {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.checkout-texto-secundario {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+
+/* ==========================================
+   FORMULARIO DE PAGO
+   ========================================== */
+
+.checkout-page .form-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.checkout-page .form-control {
+    color: var(--azul-marino-intenso);
+    background-color: #fff;
+    border: 1px solid rgba(46, 56, 85, 0.18);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+}
+
+.checkout-page .form-control:focus {
+    border-color: var(--rosa-coral);
+    box-shadow: 0 0 0 0.2rem rgba(248, 92, 112, 0.15);
+}
+
+.checkout-page .form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.checkout-page .form-control.is-valid {
+    border-color: #198754;
+}
+
+.checkout-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    background-color: rgba(183, 230, 219, 0.35);
+    border-radius: 10px;
+}
+
+.checkout-aviso i {
+    font-size: 1.1rem;
+}
+
+
+/* ==========================================
+   RESUMEN DEL PEDIDO
+   ========================================== */
+
+.checkout-producto {
+    padding: 0.75rem 0 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(46, 56, 85, 0.12);
+}
+
+.checkout-producto h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.checkout-producto-detalle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.checkout-producto-detalle span {
+    opacity: 0.75;
+}
+
+.checkout-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.checkout-fila > :last-child {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.checkout-total {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+.checkout-total strong:last-child {
+    color: #198754;
+    font-size: 1.25rem;
+}
+
+
+/* ==========================================
+   BOTONES
+   ========================================== */
+
+.btn-checkout {
+    background-color: var(--rosa-sakura);
+    color: var(--azul-marino-intenso);
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 1.75rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.btn-checkout:hover {
+    background-color: var(--rosa-coral-claro);
+    color: var(--azul-marino-intenso);
+}
+
+.btn-checkout:disabled {
+    background-color: var(--rosa-sakura);
+    color: var(--azul-marino-intenso);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-regresar-carrito {
+    background-color: var(--azul-marino-intenso);
+    color: #fff;
+    border-radius: 50px;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.btn-regresar-carrito:hover {
+    background-color: var(--rosa-coral-oscuro);
+    color: #fff;
+}
+
+
+/* ==========================================
+   ESTADOS Y CONFIRMACIÓN
+   ========================================== */
+
+.checkout-icono-estado {
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--rosa-coral-oscuro);
+}
+
+.checkout-confirmacion {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.checkout-icono-exitoso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    background-color: #dff3e7;
+    color: #198754;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    font-size: 3rem;
+}
+
+.checkout-confirmacion h2 {
+    color: #198754;
+    font-size: 2rem;
+}
+
+.checkout-detalles-pedido {
+    background-color: #fff;
+    border: 1px solid rgba(46, 56, 85, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 2rem 0 1.5rem;
+    text-align: left;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 767.98px) {
+
+    .checkout-encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .checkout-panel {
+        padding: 1.25rem;
+    }
+
+    .checkout-confirmacion {
+        padding: 2rem 1.25rem;
+    }
+
+    .checkout-total {
+        flex-wrap: wrap;
+    }
+
+}
