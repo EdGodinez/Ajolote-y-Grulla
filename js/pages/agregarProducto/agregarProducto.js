@@ -107,7 +107,7 @@ function validarCampo(campo) {
   
   const valor = campo.type === "file" ? campo.files[0] : campo.value;
   const esEdicion = Boolean(productoEditandoId);
-  console.log(campo[campo.id])
+  
   const mensaje = validaciones[campo.id](valor, { esEdicion });
   mostrarValidacion(campo, mensaje);
 
