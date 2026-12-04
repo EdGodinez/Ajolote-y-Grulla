@@ -6,7 +6,7 @@
 export function renderChatbot() {
 
     // Configuración del backend
-    const API_URL = "http://localhost:8080/api/chat";
+    const API_URL = "http://100.54.145.149/api/chat";
 
 
     // Clave para guardar la conversación durante la sesión
