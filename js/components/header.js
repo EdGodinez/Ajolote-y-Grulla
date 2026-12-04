@@ -54,7 +54,7 @@ export function renderHeader() {
             </a>
 
             <!-- barra de busqueda -->
-              
+
             <div class="d-flex align-items-center d-xl-none">
                 <button class="btn btn-busqueda-Collapse" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasBusqueda" aria-controls="offcanvasBusqueda">
                 <i class="bi bi-search"></i>
@@ -71,42 +71,47 @@ export function renderHeader() {
             <div class="d-flex align-items-center d-xl-none">
                 <button id="btnMenu" class="btn navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
                 <i class="navbar-toggler-icon"></i>
-                </button> 
+                </button>
             </div>
 
             <div class="d-none d-xl-flex text-nowrap" id="navbarTogglerPestañas">
                 <ul class="navbar-nav align-items-center me-auto mb-1 mb-xl-0">
                     <li class="nav-item p-2 ms-auto">
-                        <a href="./index.html" class="nav-link 
+                        <a href="./index.html" class="nav-link
                         ${currentPage === "index.html"
                             ? " activo"
                             : " nav-link"
                         }">Inicio</a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
-                        <a href="./products.html" class="nav-link 
+                        <a href="./products.html" class="nav-link
                         ${currentPage === "products.html"
                             ? "activo"
                             : " nav-link"
-                        }">Catálogo</a>             
+                        }">Catálogo</a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
-                        <a href="./about.html" class="nav-link 
+                        <a href="./about.html" class="nav-link
                         ${currentPage === "about.html"
                             ? "activo"
                             : " nav-link"
                         }">Sobre Nosotros</a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
-                        <a href="./contact.html" class="nav-link 
+                        <a href="./contact.html" class="nav-link
                         ${currentPage === "contact.html"
                             ? " activo"
                             : " nav-link"
                         }">Contáctanos</a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
-                        <a href="#" id="carritoCompra" class="btn rounded-pill px-3">
+                        <a href="./carrito.html"
+                        class="btn rounded-pill px-3 position-relative carritoCompra"
+                        aria-label="Carrito de compras">
+
                             <i class="bi bi-cart2"></i>
+                            <span class="contador-carrito d-none">0</span>
+
                         </a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
@@ -144,7 +149,14 @@ export function renderHeader() {
         <div class="offcanvas-body">
             <ul class="navbar-nav  me-auto mb-1 mb-xl-0">
                 <li class="nav-item p-2 ms-auto">
-                    <a type="button" href="#" id="carritoCompra" class="btn rounded-pill px-3"><i class="bi bi-cart2"></i></a>
+                    <a href="./carrito.html"
+                    class="btn rounded-pill px-3 position-relative carritoCompra"
+                    aria-label="Carrito de compras">
+
+                        <i class="bi bi-cart2"></i>
+                        <span class="contador-carrito d-none">0</span>
+
+                    </a>
                 </li>
                 <li class="nav-item p-2 ms-auto">
                     ${zonaSesion}
@@ -156,27 +168,27 @@ export function renderHeader() {
                     }">Inicio</a>
                 </li>
                 <li class="nav-item p-2 ms-auto">
-                    <a href="./products.html" class="nav-link 
+                    <a href="./products.html" class="nav-link
                    ${currentPage === "products.html"
                     ? "activo"
                     : " nav-link"
                     }">Catálogo</a>
                 </li>
                 <li class="nav-item p-2 ms-auto">
-                    <a href="./about.html" class="nav-link 
+                    <a href="./about.html" class="nav-link
                     ${currentPage === "about.html"
                     ? "activo"
                 : " nav-link"
                 }">Sobre Nosotros</a>
                 </li>
                 <li class="nav-item p-2 ms-auto">
-                    <a href="./contact.html" class="nav-link 
+                    <a href="./contact.html" class="nav-link
                     ${currentPage === "contact.html"
                     ? " activo"
                     : " nav-link"
                     }">Contáctanos</a>
                 </li>
-            </ul>    
+            </ul>
         </div>
     </div>
 
