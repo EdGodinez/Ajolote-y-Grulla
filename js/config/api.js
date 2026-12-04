@@ -1,5 +1,5 @@
 // URL base del backend
-export const API_BASE_URL = "http://localhost:8080/api";
+export const API_BASE_URL = "http://100.54.145.149/api";
 
 // Usuario temporal para pruebas de desarrollo
 export const USUARIO_PRUEBA_ID = 1;
@@ -8,12 +8,13 @@ export const USUARIO_PRUEBA_ID = 1;
  * Realiza peticiones HTTP al backend.
  */
 export async function apiRequest(endpoint, options = {}) {
+    const esFormData = options.body instanceof FormData;
 
     const respuesta = await fetch(`${API_BASE_URL}${endpoint}`, {
         ...options,
         headers: {
             "Accept": "application/json",
-            ...(options.body
+            ...(options.body && !esFormData
                 ? { "Content-Type": "application/json" }
                 : {}),
             ...options.headers

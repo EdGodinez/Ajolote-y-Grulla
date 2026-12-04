@@ -7,6 +7,12 @@ export const CATEGORIAS_VALIDAS = [
     "Marcadores"
 ];
 
+const MAX_IMAGEN_MB = 5;
+const MAX_VIDEO_MB = 20;
+
+const TIPOS_IMAGEN = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const TIPOS_VIDEO = ["video/mp4", "video/webm", "video/ogg", "video/quicktime"];
+
 // Validar nombre
 export const validarNombre = (valor) => {
     const nombre = valor.trim();
@@ -78,6 +84,20 @@ export const validarPremio = (valor) => {
     return null;
 };
 
+// Validar stock
+export const validarStock = (valor) => {
+  if (valor === "" || valor === null || valor === undefined) {
+    return "El stock es obligatorio.";
+  }
+
+  const numero = Number(valor);
+  if (!Number.isInteger(numero) || numero < 0) {
+    return "Ingresa un número entero mayor o igual a 0.";
+  }
+
+  return null;
+};
+
 // Validar precio
 export const validarPrecio = (valor) => {
     if (String(valor).trim() === "") {
@@ -97,33 +117,38 @@ export const validarPrecio = (valor) => {
     return null;
 };
 
-// Validar imagen
-export const validarImagen = (valor) => {
-    const imagen = valor.trim();
+// Validar imagen (obligatoria al crear, opcional al editar)
+export const validarImagen = (archivo, { esEdicion = false } = {}) => {
+  if (!archivo) {
+    return esEdicion ? null : "La imagen es obligatoria.";
+  }
 
-    if (!imagen) {
-        return "La imagen es obligatoria.";
-    }
+  if (!TIPOS_IMAGEN.includes(archivo.type)) {
+    return "Formato no válido. Usa JPG, PNG, WEBP o GIF.";
+  }
 
-    const esRutaRelativa = /^(?:\.\/)?(?:[\w-]+\/)*[\w-]+\.(?:jpg|jpeg|png|webp|gif)$/i.test(imagen);
+  if (archivo.size > MAX_IMAGEN_MB * 1024 * 1024) {
+    return `La imagen no debe superar los ${MAX_IMAGEN_MB} MB.`;
+  }
 
-    let esUrlValida = false;
+  return null;
+};
 
-    try {
-        const url = new URL(imagen);
-
-        esUrlValida =
-            ["http:", "https:"].includes(url.protocol) &&
-            /\.(jpg|jpeg|png|webp|gif)$/i.test(url.pathname);
-    } catch {
-        esUrlValida = false;
-    }
-
-    if (!esRutaRelativa && !esUrlValida) {
-        return "Ingresa una ruta o URL válida de imagen.";
-    }
-
+// Validar video (siempre opcional)
+export const validarVideo = (archivo) => {
+  if (!archivo) {
     return null;
+  }
+
+  if (!TIPOS_VIDEO.includes(archivo.type)) {
+    return "Formato no válido. Usa MP4, WEBM, OGG o MOV.";
+  }
+
+  if (archivo.size > MAX_VIDEO_MB * 1024 * 1024) {
+    return `El video no debe superar los ${MAX_VIDEO_MB} MB.`;
+  }
+
+  return null;
 };
 
 // Validar descripción
@@ -162,13 +187,14 @@ export const validarDetalle = (valor) => {
 
 // Centralizar todas las validaciones
 export const validaciones = {
-    name: validarNombre,
-    brand: validarMarca,
-    category: validarCategoria,
-    characteristics: validarCaracteristicas,
+    nombre: validarNombre,
+    marca: validarMarca,
+    categoria: validarCategoria,
+    caracteristicas: validarCaracteristicas,
     award: validarPremio,
-    price: validarPrecio,
-    img: validarImagen,
-    description: validarDescripcion,
-    detail: validarDetalle
+    stock: validarStock,
+    precio: validarPrecio,
+    image: validarImagen,
+    video: validarVideo,
+    descripcion: validarDescripcion
 };
