@@ -8,12 +8,13 @@ export const USUARIO_PRUEBA_ID = 1;
  * Realiza peticiones HTTP al backend.
  */
 export async function apiRequest(endpoint, options = {}) {
+    const esFormData = options.body instanceof FormData;
 
     const respuesta = await fetch(`${API_BASE_URL}${endpoint}`, {
         ...options,
         headers: {
             "Accept": "application/json",
-            ...(options.body
+            ...(options.body && !esFormData
                 ? { "Content-Type": "application/json" }
                 : {}),
             ...options.headers
