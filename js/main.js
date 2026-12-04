@@ -1,10 +1,10 @@
-
 /* ==========================================
    COMPONENTES GLOBALES
    ========================================== */
 
 import { renderHeader } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
+import { renderChatbot } from "./components/chatbot.js";
 
 /* ==========================================
    COMPONENTE DE INICIO
@@ -31,16 +31,26 @@ import { renderContact } from "./pages/contact/index-contact.js";
 import { initCatalogo } from "./pages/products/catalogo.js";
 
 /* ==========================================
-   INICIALIZACIÓN
+   COMPONENTES DEL CARRITO Y CHECKOUT
    ========================================== */
 
-import { renderChatbot } from "./components/chatbot.js";
+import { initAgregarAlCarrito } from "./components/agregarAlCarrito.js";
+import { initContadorCarrito } from "./components/contadorCarrito.js";
+import { initCarrito } from "./pages/carrito/carrito.js";
+import { initCheckout } from "./pages/checkout/checkout.js";
 
+/* ==========================================
+   INICIALIZACIÓN
+   ========================================== */
 
 // Componentes globales
 renderHeader();
 renderFooter();
 renderChatbot();
+
+// Componentes globales del carrito
+initAgregarAlCarrito();
+initContadorCarrito();
 
 // Componentes exclusivos de index.html
 if (document.getElementById("productSection")) {
@@ -61,3 +71,7 @@ if (document.getElementById("contact")) {
 if (document.getElementById("lista-productos")) {
     initCatalogo();
 }
+
+// Inicialización del carrito y checkout
+initCarrito();
+initCheckout();
