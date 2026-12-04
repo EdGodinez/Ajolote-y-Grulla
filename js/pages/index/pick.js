@@ -38,7 +38,6 @@ export function renderPickOfTheMonth(productos) {
   const pickSection = document.getElementById("pickSection");
   const producto = productos.find((p) => p.id === PICK_DEL_MES.productId);
 
-  console.log(producto)
   if (!pickSection || !producto) return;
 
   const { title, media } = PICK_DEL_MES;

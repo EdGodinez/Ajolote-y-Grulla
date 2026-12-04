@@ -1,6 +1,8 @@
-import { API_BASE_URL } from "./apiConfig.js";
+import { apiRequest } from "../config/api.js";
+
 
 const CACHE_KEY = "ajolote_productos_cache";
+const ENDPOINT = "/productos";
 
 /**
  * Renderiza rapido con localStorage y luego sincroniza con la API.
@@ -20,10 +22,9 @@ const obtenerProductos = async (onUpdate) => {
   }
 
   // 2. Consulta la API para traer lo más reciente
-  const res = await fetch(`${API_BASE_URL}/productos`);
-  if (!res.ok) throw new Error("Error al obtener productos de la API");
+  const res = await apiRequest(ENDPOINT);
 
-  const freshData = await res.json();
+  const freshData = await res;
   const freshRaw = JSON.stringify(freshData);
 
   // 3. Solo actualiza caché y vuelve a disparar el callback si cambió algo
@@ -46,47 +47,46 @@ const obtenerProductos = async (onUpdate) => {
 const crearProducto = async (productoObj, imageFile, videoFile) => {
   const formData = construirFormData(productoObj, imageFile, videoFile);
 
-  const res = await fetch(`${API_BASE_URL}/productos`, {
+
+  const res = await apiRequest(ENDPOINT, {
     method: "POST",
     body: formData,
   });
 
-  if (!res.ok) throw new Error("No se pudo crear el producto");
+
   localStorage.removeItem(CACHE_KEY); // Invalida el cache
 
-  return res.json();
+  return res;
 };
 
 /**
  * Edita el producto en la base de datos
  */
 
-const actualizarProducto = async (productoObj, imageFile, videoFile) => {
+const actualizarProducto = async (id, productoObj, imageFile, videoFile) => {
   const formData = construirFormData(productoObj, imageFile, videoFile);
 
-  const res = await fetch(`${API_BASE_URL}/productos`, {
+  const res = await apiRequest(`${ENDPOINT}/${id}`, {
     method: "PUT",
     body: formData,
   });
 
-  if (!res.ok) throw new Error("No se pudo actualizar el producto");
   localStorage.removeItem(CACHE_KEY); // Invalida el cache
 
-  return res.json();
+  return res;
 };
 
 /**
  * Elimina el producto en la base de datos
  */
 const eliminarProducto = async (id) => {
-  const res = await fetch(`${API_BASE_URL}/productos/${id}`, {
+  const res = await apiRequest(`${ENDPOINT}/${id}`, {
     method: "DELETE",
   });
-
-  if (!res.ok) throw new Error("No se pudo borrar el producto");
+  
   localStorage.removeItem(CACHE_KEY); // Invalida el cache
 
-  return res.json();
+  return res;
 };
 
 /**
