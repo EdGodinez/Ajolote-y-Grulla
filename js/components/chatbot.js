@@ -1,3 +1,4 @@
+
 /* ==========================================
    CHATBOT - AJOLOTE Y GRULLA
    Componente global del asistente virtual
@@ -5,18 +6,132 @@
 
 export function renderChatbot() {
 
+    // Convertir formato Markdown básico en elementos HTML seguros
+    function formatMessage(text) {
+
+        const fragment = document.createDocumentFragment();
+        const lines = text.split("\n");
+
+        let currentList = null;
+        let currentProduct = null;
+        let paragraph = [];
+
+        function addParagraph() {
+            if (paragraph.length > 0) {
+                const p = document.createElement("p");
+                p.textContent = paragraph.join(" ");
+                fragment.appendChild(p);
+                paragraph = [];
+            }
+        }
+
+        lines.forEach((line) => {
+
+            const trimmedLine = line.trim();
+
+            if (trimmedLine === "") {
+                addParagraph();
+                return;
+            }
+
+            const numberedItem = trimmedLine.match(/^\d+\.\s+(.+)/);
+            const bulletItem = trimmedLine.match(/^[-*]\s+(.+)/);
+
+            if (numberedItem) {
+                addParagraph();
+
+                if (!currentList || currentList.tagName !== "OL") {
+                    currentList = document.createElement("ol");
+                    fragment.appendChild(currentList);
+                }
+
+                currentProduct = document.createElement("li");
+                currentProduct.textContent = numberedItem[1];
+                currentList.appendChild(currentProduct);
+
+                return;
+            }
+
+            if (bulletItem && currentProduct) {
+                let nestedList = currentProduct.querySelector("ul");
+
+                if (!nestedList) {
+                    nestedList = document.createElement("ul");
+                    currentProduct.appendChild(nestedList);
+                }
+
+                const li = document.createElement("li");
+                li.textContent = bulletItem[1];
+                nestedList.appendChild(li);
+
+                return;
+            }
+
+            currentList = null;
+            currentProduct = null;
+            paragraph.push(trimmedLine);
+        });
+
+        addParagraph();
+
+        
+fragment.querySelectorAll("p, li").forEach((element) => {
+
+    Array.from(element.childNodes).forEach((node) => {
+
+        if (node.nodeType !== Node.TEXT_NODE) {
+            return;
+        }
+
+        const parts = node.textContent.split(
+            /(\\?\*\*.*?\\?\*\*)/g
+        );
+
+        if (parts.length === 1) {
+            return;
+        }
+
+        const textFragment = document.createDocumentFragment();
+
+        parts.forEach((part) => {
+
+            if (/^\\?\*\*.*?\\?\*\*$/.test(part)) {
+
+                const strong = document.createElement("strong");
+
+                strong.textContent = part
+                    .replace(/^\\?\*\*/, "")
+                    .replace(/\\?\*\*$/, "");
+
+                textFragment.appendChild(strong);
+
+            } else {
+                textFragment.appendChild(
+                    document.createTextNode(part)
+                );
+            }
+        });
+
+        element.replaceChild(textFragment, node);
+    });
+});
+
+
+        return fragment;
+    }
+
     // Configuración del backend
     const API_URL = "http://localhost:8080/api/chat";
-
 
     // Clave para guardar la conversación durante la sesión
     const STORAGE_KEY = "ajolote-chatbot-messages";
 
     // Historial de mensajes
     let conversationHistory = [];
+
     const initialMessage = {
-    role: "assistant",
-    content: "¡Hola! ¿Qué estás buscando hoy?"
+        role: "assistant",
+        content: "¡Hola! ¿Qué estás buscando hoy?"
     };
 
     // Evitar crear el chatbot más de una vez
@@ -90,23 +205,24 @@ export function renderChatbot() {
 
     document.body.appendChild(chatbot);
 
-        // Elementos del chatbot
+    // Elementos del chatbot
     const toggle = document.getElementById("chatbot-toggle");
     const close = document.getElementById("chatbot-close");
     const windowChat = document.getElementById("chatbot-window");
     const form = document.getElementById("chatbot-form");
     const input = document.getElementById("chatbot-input");
     const messages = document.getElementById("chatbot-messages");
+
     // Recuperar conversación guardada
     const savedMessages = sessionStorage.getItem(STORAGE_KEY);
 
     if (savedMessages) {
-    try {
-        conversationHistory = JSON.parse(savedMessages);
-    } catch (error) {
-        console.error("Error al recuperar la conversación:", error);
-        conversationHistory = [];
-    }
+        try {
+            conversationHistory = JSON.parse(savedMessages);
+        } catch (error) {
+            console.error("Error al recuperar la conversación:", error);
+            conversationHistory = [];
+        }
     }
 
     // Iniciar conversación si no existe historial
@@ -126,19 +242,22 @@ export function renderChatbot() {
 
         conversationHistory.forEach((message) => {
 
-        const messageElement = document.createElement("div");
+            const messageElement = document.createElement("div");
 
-        messageElement.className = message.role === "user"
-            ? "chatbot-message chatbot-message-user"
-            : "chatbot-message chatbot-message-bot";
+            messageElement.className = message.role === "user"
+                ? "chatbot-message chatbot-message-user"
+                : "chatbot-message chatbot-message-bot";
 
-        messageElement.textContent = message.content;
+            if (message.role === "assistant") {
+                messageElement.appendChild(formatMessage(message.content));
+            } else {
+                messageElement.textContent = message.content;
+            }
 
-        messages.appendChild(messageElement);
-    });
+            messages.appendChild(messageElement);
+        });
 
-    messages.scrollTop = messages.scrollHeight;
-
+        messages.scrollTop = messages.scrollHeight;
     }
 
     // Abrir chatbot
@@ -157,7 +276,6 @@ export function renderChatbot() {
         toggle.setAttribute("aria-expanded", "false");
     });
 
-    
     // Enviar mensajes
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -200,9 +318,7 @@ export function renderChatbot() {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({
-                    message: userMessage
-                })
+                body: JSON.stringify({ history: conversationHistory })
             });
 
             if (!response.ok) {
@@ -212,14 +328,10 @@ export function renderChatbot() {
             // Obtener respuesta del backend
             const data = await response.json();
 
-            if (!data.reply) {
-                throw new Error("El servidor no devolvió una respuesta");
-            }
-
             // Mostrar respuesta del asistente
             const assistantElement = document.createElement("div");
             assistantElement.className = "chatbot-message chatbot-message-bot";
-            assistantElement.textContent = data.reply;
+            assistantElement.appendChild(formatMessage(data.reply));
 
             messages.appendChild(assistantElement);
 

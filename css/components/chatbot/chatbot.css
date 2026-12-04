@@ -119,6 +119,35 @@
     border-bottom-left-radius: 4px;
 }
 
+/* Formato de respuestas del asistente */
+
+.chatbot-message-bot p {
+    margin: 0 0 10px;
+}
+
+.chatbot-message-bot p:last-child {
+    margin-bottom: 0;
+}
+
+.chatbot-message-bot ol,
+.chatbot-message-bot ul {
+    margin: 8px 0;
+    padding-left: 22px;
+}
+
+.chatbot-message-bot li {
+    margin-bottom: 8px;
+    padding-left: 3px;
+}
+
+.chatbot-message-bot li:last-child {
+    margin-bottom: 0;
+}
+
+.chatbot-message-bot strong {
+    font-weight: 700;
+}
+
 /* Formulario */
 
 .chatbot-form {
