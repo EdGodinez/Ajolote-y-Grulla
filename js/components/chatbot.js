@@ -121,7 +121,7 @@ fragment.querySelectorAll("p, li").forEach((element) => {
     }
 
     // Configuración del backend
-    const API_URL = "http://100.54.145.149/api/chat";
+    const API_URL = "https://ajoloteygrulla.duckdns.org/api/chat";
 
     // Clave para guardar la conversación durante la sesión
     const STORAGE_KEY = "ajolote-chatbot-messages";
@@ -146,7 +146,7 @@ fragment.querySelectorAll("p, li").forEach((element) => {
 
     chatbot.innerHTML = `
 
-        <div class="chatbot-tooltip">
+        <div class="chatbot-tooltip">>
             ¡Hola! ¿Te ayudo a encontrar algo?
         </div>
 

@@ -47,7 +47,6 @@ const obtenerProductos = async (onUpdate) => {
 const crearProducto = async (productoObj, imageFile, videoFile) => {
   const formData = construirFormData(productoObj, imageFile, videoFile);
 
-  console.log(formData)
 
   const res = await apiRequest(ENDPOINT, {
     method: "POST",
@@ -66,8 +65,6 @@ const crearProducto = async (productoObj, imageFile, videoFile) => {
 
 const actualizarProducto = async (id, productoObj, imageFile, videoFile) => {
   const formData = construirFormData(productoObj, imageFile, videoFile);
-
-  console.log(productoObj)
 
   const res = await apiRequest(`${ENDPOINT}/${id}`, {
     method: "PUT",

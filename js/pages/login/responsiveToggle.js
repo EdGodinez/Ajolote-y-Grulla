@@ -20,7 +20,6 @@ const toggleToRegister = (colLogin, colRegister, colOverlay) => {
 
   btnToggleLogin.addEventListener("click", () => {
     if (window.innerWidth >= 768) {
-      console.log("click para ir a register");
       colOverlay.style.transform = "translateX(-100%)";
     } else {
       colLogin.classList.replace("d-block", "d-none");
