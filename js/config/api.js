@@ -1,8 +1,11 @@
 // URL base del backend
-export const API_BASE_URL = "https://ajoloteygrulla.duckdns.org/api";
- 
-// Usuario temporal para pruebas de desarrollo
-export const USUARIO_PRUEBA_ID = 1;
+const esDesarrolloLocal = ["localhost", "127.0.0.1"]
+    .includes(window.location.hostname);
+
+export const API_BASE_URL = esDesarrolloLocal
+    ? "http://localhost:8080/api"
+    : "https://ajoloteygrulla.duckdns.org/api";
+
 
 /**
  * Realiza peticiones HTTP al backend.

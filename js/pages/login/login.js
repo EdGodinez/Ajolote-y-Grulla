@@ -1,4 +1,5 @@
-import { verificarUsuarioSesion, alerta } from "./sesion.js";
+import { userSesionActive } from "./sesion.js";
+import { iniciarSesion } from "../../services/usuarioService.js";
 
 /* Buttons de formulario de Login */
 const formularioLogin = document.getElementById("login-form");
@@ -11,60 +12,70 @@ if (formularioLogin) {
     document.querySelector("#login-email").addEventListener("keyup", verificarEmail);
     document.querySelector("#login-password").addEventListener("keyup", verificarPassword);
 
-    formularioLogin.addEventListener("submit", (event) => {
-  event.preventDefault();
+    formularioLogin.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-  const emailValido = verificarEmail();
-  const passwordValido = verificarPassword();
+        const emailValido = verificarEmail();
+        const passwordValido = verificarPassword();
 
-  if (!emailValido || !passwordValido) {
-    mostrarAlerta(4);
-    return;
-  }
+        if (!emailValido || !passwordValido) {
+            mostrarAlerta("Completa correctamente los campos.");
+            return;
+        }
 
-  const correo = document.getElementById("login-email").value;
-  const contrasena = document.getElementById("login-password").value;
+        const credenciales = {
+            email: document.getElementById("login-email")
+                .value.trim().toLowerCase(),
 
-  const datosConsulta = {
-    correo: correo.trim().toLowerCase(),
-    contrasena: contrasena
-  };
+            password: document.getElementById("login-password").value
+        };
 
-  verificarUsuarioSesion(datosConsulta);
+        const boton = document.getElementById("btn-submit-login");
 
-  if (alerta !== 0) {
-    mostrarAlerta(alerta);
-  } else {
-    window.location.href = "index.html";
-  }
-});
+        boton.disabled = true;
+
+        try {
+            // Verificar credenciales en el backend
+            const usuario = await iniciarSesion(credenciales);
+
+            // Guardar sesión
+            userSesionActive(usuario);
+
+            // Redirigir al inicio
+            window.location.href = "index.html";
+
+        } catch (error) {
+            if (error.status === 401) {
+                mostrarAlerta("Correo o contraseña incorrectos.");
+            } else if (error.status === 400) {
+                mostrarAlerta("El correo y la contraseña son obligatorios.");
+            } else {
+                mostrarAlerta("No fue posible iniciar sesión.");
+            }
+
+            console.error("Error de login:", error);
+
+        } finally {
+            boton.disabled = false;
+        }
+    });
 }
 //Alerta general de logueo
-function mostrarAlerta(al) {
-    let mensaje = "";
-    switch (al) {
-        case 1:
-            mensaje = "Es necesario Registrarse";
-            break;
-        case 2:
-            mensaje = "El usuario no esta registrado";
-            break;
-        case 3:
-            mensaje = "Error datos no coinciden con registro";
-            break;
-        default:
-            mensaje = "Error al iniciar sesión";
-            break;
-    }
+function mostrarAlerta(mensaje) {
+    document.querySelector(".alert-login")?.remove();
+
     const contenedor = document.getElementById("btn-submit-login");
+
     const alertaError = document.createElement("div");
-    alertaError.className = "alert alert-danger text-center";
+
+    alertaError.className = "alert alert-danger text-center alert-login";
     alertaError.textContent = mensaje;
-    contenedor.insertAdjacentElement("afterend",alertaError);
+
+    contenedor.insertAdjacentElement("afterend", alertaError);
+
     setTimeout(() => {
         alertaError.remove();
     }, 3000);
-    return;
 }
 
 function verificarEmail() {

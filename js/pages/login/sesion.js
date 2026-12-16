@@ -1,48 +1,46 @@
-export let alerta = 0;
+// Guardar sesión del usuario
+export function userSesionActive(usuario) {
+    const user = {
+        id: usuario.id,
+        fullname: usuario.nombre,
+        email: usuario.email,
+        direccion: usuario.direccion,
+        rol: usuario.rol
+    };
 
-// funcion para verificar usuario desde login
-export function verificarUsuarioSesion(usuarioVerificar) {
-    // Obtener usuarios registrados        
-    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-    if(usuarios.length > 0){
-        const usuarioEncontrado = usuarios.find(user => user.email === usuarioVerificar.correo);
-        if (usuarioEncontrado === undefined) {
-            alerta = 2;
-        } else {
-            if (usuarioEncontrado.password === usuarioVerificar.contrasena) {
-                const user = {
-                    id: usuarioEncontrado.id,
-                    fullname: usuarioEncontrado.fullname,
-                    email: usuarioEncontrado.email
-                }
-                // Funcion para guardar sesion de usuario que esta correctamente logeado
-                userSesionActive(user);
-                alerta = 0;
-            } else {
-                alerta = 3;
-            }
-        }
-    }else{
-        alerta = 1;
-    }
-}
-
-// funcion que agrega datos de sesion
-function userSesionActive(user) {
     sessionStorage.setItem("sesionActiva", JSON.stringify(user));
 }
 
-// funcion para consultar datos de secion activa
+// Consultar sesión activa
 export function consultSesionActive() {
-    let userGuardado = sessionStorage.getItem("sesionActiva");
-    if (userGuardado === null) {
-        return null;
-    } else {
-        return JSON.parse(userGuardado);
-    }
+    const userGuardado = sessionStorage.getItem("sesionActiva");
+
+    return userGuardado ? JSON.parse(userGuardado) : null;
 }
 
+// Cerrar sesión
 export function logout() {
-    sessionStorage.removeItem("sesionActiva"); 
-    window.location.href = "index.html";   
+    sessionStorage.removeItem("sesionActiva");
+    window.location.href = "index.html";
+}
+
+// Obtener ID del usuario con sesión activa
+export function obtenerUsuarioId() {
+    const usuario = consultSesionActive();
+    const id = usuario?.id;
+
+    return Number.isInteger(id) && id > 0
+        ? id
+        : null;
+}
+
+// Solicitar inicio de sesión
+export function requerirSesion() {
+    const usuarioId = obtenerUsuarioId();
+
+    if (usuarioId === null) {
+        window.location.href = "./login.html";
+    }
+
+    return usuarioId;
 }

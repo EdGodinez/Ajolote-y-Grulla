@@ -10,8 +10,8 @@ import {
 } from "./validacionesPago.js";
 
 import {
-    USUARIO_PRUEBA_ID
-} from "../../config/api.js";
+    requerirSesion
+} from "../login/sesion.js";
 
 import {
     obtenerUsuario
@@ -39,7 +39,7 @@ import {
    CONFIGURACIÓN
    ========================================== */
 
-const usuarioId = USUARIO_PRUEBA_ID;
+let usuarioId = null;
 
 const COSTO_ENVIO = 99;
 
@@ -525,6 +525,11 @@ export function initCheckout() {
     );
 
     if (!pagina) return;
+
+    // Verificar sesión del comprador
+    usuarioId = requerirSesion();
+
+    if (usuarioId === null) return;
 
 
     // Reintentar carga
