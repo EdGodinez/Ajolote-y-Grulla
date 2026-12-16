@@ -2,7 +2,6 @@
 const campos = {
     fullname: "fullnameLabel",
     "register-email": "registerEmailLabel",
-    "register-phone": "phoneLabel",
     "register-password": "registerPasswordLabel",
     "confirm-password": "confirmPasswordLabel"
 };
@@ -53,12 +52,6 @@ export function verificarCampoRegistro(id) {
                 mensaje = "Campo inválido, es necesario rellenar campo";
             } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor)) {
                 mensaje = "Formato de correo electrónico inválido";
-            }
-            break;
-
-        case "register-phone":
-            if (!/^\d{10}$/.test(valor)) {
-                mensaje = "Campo inválido. Debe contener 10 dígitos";
             }
             break;
 

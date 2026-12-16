@@ -4,8 +4,8 @@ import {
 } from "../../services/carritoService.js";
 
 import {
-    USUARIO_PRUEBA_ID
-} from "../../config/api.js";
+    requerirSesion
+} from "../login/sesion.js";
 
 import {
     renderizarCarrito,
@@ -17,10 +17,8 @@ import {
     initEventosCarrito
 } from "./eventosCarrito.js";
 
-
-// Usuario temporal de desarrollo
-const usuarioId = USUARIO_PRUEBA_ID;
-
+// Identificador del usuario con sesión activa
+let usuarioId = null;
 
 // Cargar los datos del carrito
 async function cargarCarrito(mostrarCarga = true) {
@@ -79,6 +77,11 @@ export function initCarrito() {
     const pagina = document.getElementById("carrito-page");
 
     if (!pagina) return;
+
+    // Verificar sesión del usuario
+    usuarioId = requerirSesion();
+
+    if (usuarioId === null) return;
 
     const btnReintentar = document.getElementById(
         "btn-reintentar-carrito"

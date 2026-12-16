@@ -27,7 +27,7 @@ export function renderHeader() {
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
                 >
-                    ${usuario.fullname.trim().split(/\s+/)[0]}
+                    <span class="nombre-usuario"></span>
                 </button>
 
                 <ul class="dropdown-menu dropdown-menu-end">
@@ -79,30 +79,30 @@ export function renderHeader() {
                     <li class="nav-item p-2 ms-auto">
                         <a href="./index.html" class="nav-link
                         ${currentPage === "index.html"
-                            ? " activo"
-                            : " nav-link"
-                        }">Inicio</a>
+            ? " activo"
+            : " nav-link"
+        }">Inicio</a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
                         <a href="./products.html" class="nav-link
                         ${currentPage === "products.html"
-                            ? "activo"
-                            : " nav-link"
-                        }">Catálogo</a>
+            ? "activo"
+            : " nav-link"
+        }">Catálogo</a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
                         <a href="./about.html" class="nav-link
                         ${currentPage === "about.html"
-                            ? "activo"
-                            : " nav-link"
-                        }">Sobre Nosotros</a>
+            ? "activo"
+            : " nav-link"
+        }">Sobre Nosotros</a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
                         <a href="./contact.html" class="nav-link
                         ${currentPage === "contact.html"
-                            ? " activo"
-                            : " nav-link"
-                        }">Contáctanos</a>
+            ? " activo"
+            : " nav-link"
+        }">Contáctanos</a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
                         <a href="./carrito.html"
@@ -163,36 +163,44 @@ export function renderHeader() {
                 </li>
                 <li class="nav-item p-2 ms-auto">
                     <a href="./index.html" class="nav-link ${currentPage === "index.html"
-                    ? " activo"
-                    : " nav-link"
-                    }">Inicio</a>
+            ? " activo"
+            : " nav-link"
+        }">Inicio</a>
                 </li>
                 <li class="nav-item p-2 ms-auto">
                     <a href="./products.html" class="nav-link
                    ${currentPage === "products.html"
-                    ? "activo"
-                    : " nav-link"
-                    }">Catálogo</a>
+            ? "activo"
+            : " nav-link"
+        }">Catálogo</a>
                 </li>
                 <li class="nav-item p-2 ms-auto">
                     <a href="./about.html" class="nav-link
                     ${currentPage === "about.html"
-                    ? "activo"
-                : " nav-link"
-                }">Sobre Nosotros</a>
+            ? "activo"
+            : " nav-link"
+        }">Sobre Nosotros</a>
                 </li>
                 <li class="nav-item p-2 ms-auto">
                     <a href="./contact.html" class="nav-link
                     ${currentPage === "contact.html"
-                    ? " activo"
-                    : " nav-link"
-                    }">Contáctanos</a>
+            ? " activo"
+            : " nav-link"
+        }">Contáctanos</a>
                 </li>
             </ul>
         </div>
     </div>
 
     `;
+
+    if (usuario) {
+        const primerNombre = usuario.fullname.trim().split(/\s+/)[0];
+
+        header.querySelectorAll(".nombre-usuario").forEach(elemento => {
+            elemento.textContent = primerNombre;
+        });
+    }
 
     let botoneslogout = document.querySelectorAll(".btn-cerrar-sesion");
 

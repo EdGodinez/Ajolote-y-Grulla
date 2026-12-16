@@ -50,7 +50,8 @@ const renderColLogin = () => {
       </div>
     </form>
   </div>
-`;};
+`;
+};
 
 const renderColRegister = () => {
   colRegister.innerHTML += `
@@ -99,23 +100,21 @@ const renderColRegister = () => {
                   </div>
 
                   <div>
-                    <label id="phoneLabel" for="register-phone" class="form-label m-0">
-                      Número telefónico
-                      <span class="eyebrow d-inline">*</span>
-                    </label>
+                    <label id="direccionLabel"
+                              for="register-direccion"
+                              class="form-label m-0">
+                            Dirección
+                        </label>
 
-                    <input
-                      class="form-control"
-                      type="tel"
-                      id="register-phone"
-                      name="phone"
-                      autocomplete="tel-national"
-                      inputmode="numeric"
-                      maxlength="10"
-                      placeholder="Ingresa tu número telefónico"
-                      required
-                    />
-                  </div>
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="register-direccion"
+                            name="direccion"
+                            autocomplete="street-address"
+                            placeholder="Ingresa tu dirección"
+                        />
+                    </div>
 
                   <div class="">
                     <label id="registerPasswordLabel" for="register-password" class="form-label m-0"

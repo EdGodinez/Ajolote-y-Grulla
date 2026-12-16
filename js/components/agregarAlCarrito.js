@@ -3,12 +3,12 @@ import {
 } from "../services/carritoService.js";
 
 import {
-    USUARIO_PRUEBA_ID
-} from "../config/api.js";
-
-import {
     mostrarNotificacion
 } from "./notificacionesCarrito.js";
+
+import {
+    requerirSesion
+} from "../pages/login/sesion.js";
 
 
 // Inicializar botones de agregar al carrito
@@ -23,6 +23,10 @@ export function initAgregarAlCarrito() {
         if (!boton || boton.disabled) return;
 
         event.preventDefault();
+
+        const usuarioId = requerirSesion();
+
+        if (usuarioId === null) return;
 
         const productoId = Number(boton.dataset.id);
 
@@ -45,7 +49,7 @@ export function initAgregarAlCarrito() {
         try {
 
             await agregarProducto(
-                USUARIO_PRUEBA_ID,
+                usuarioId,
                 productoId,
                 1
             );
