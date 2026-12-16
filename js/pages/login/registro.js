@@ -1,118 +1,94 @@
+import {
+    iniciarValidacionesRegistro,
+    validarFormularioRegistro
+} from "./validacionesRegistro.js";
 
 import {
-  iniciarValidacionesRegistro,
-  validarFormularioRegistro
-} from "./validacionesRegistro.js";
+    registrarUsuario
+} from "../../services/usuarioService.js";
 
 iniciarValidacionesRegistro();
 
 const formulario = document.getElementById("register-form");
 
 if (formulario) {
-  formulario.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    formulario.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-    if (!validarFormularioRegistro()) return;
+        if (!validarFormularioRegistro()) return;
 
-    const datos = new FormData(formulario);
+        const datos = new FormData(formulario);
 
-    const fullname = datos.get("fullname").trim();
-    const email = datos.get("email").trim().toLowerCase();
-    const password = datos.get("password");
+        const nuevoUsuario = {
+            nombre: datos.get("fullname").trim(),
+            email: datos.get("email").trim().toLowerCase(),
+            password: datos.get("password"),
+            direccion: datos.get("direccion")?.trim() || null
+        };
 
-    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        const boton = document.getElementById("btn-submit-register");
 
-    const existeUsuario = usuarios.some(
-      usuario => usuario.email === email
-    );
+        boton.disabled = true;
 
-    if (existeUsuario) {
-      mostrarErrorRegistro("Este correo electrónico ya está registrado.");
-      return;
-    }
+        formulario.querySelector(".alert-registro")?.remove();
 
-    const nuevoUsuario = {
-      id: crypto.randomUUID(),
-      fullname,
-      email,
-      password
-    };
+        try {
+            // Registrar usuario en el backend
+            await registrarUsuario(nuevoUsuario);
 
-    usuarios.push(nuevoUsuario);
-    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+            // Limpiar formulario
+            formulario.reset();
 
-    // Prueba de registro en Render para recuperación de contraseña
-    await registrarUsuario(email, password);
+            formulario.querySelectorAll(".form-control").forEach(campo => {
+                campo.classList.remove("is-valid", "is-invalid");
+            });
 
-    // Limpiar formulario y validaciones
+            formulario.querySelectorAll(".registro-feedback").forEach(mensaje => {
+                mensaje.remove();
+            });
 
-    formulario.reset();
+            // Cambiar al formulario de Login
+            document.getElementById("btn-toggle-register")?.click();
 
-    formulario.querySelectorAll(".form-control").forEach(campo => {
-      campo.classList.remove("is-valid", "is-invalid");
+            // Mostrar Toast de registro exitoso
+            const toastElemento = document.getElementById("toast-registro");
+
+            const toast = bootstrap.Toast.getOrCreateInstance(toastElemento, {
+                animation: true,
+                autohide: true,
+                delay: 4000
+            });
+
+            toast.show();
+
+        } catch (error) {
+            if (error.status === 409) {
+                mostrarErrorRegistro(
+                    "Este correo electrónico ya está registrado."
+                );
+            } else {
+                mostrarErrorRegistro(
+                    "No fue posible completar el registro."
+                );
+            }
+
+            console.error("Error de registro:", error);
+
+        } finally {
+            boton.disabled = false;
+        }
     });
-
-    formulario.querySelectorAll(".registro-feedback").forEach(mensaje => {
-      mensaje.remove();
-    });
-
-    // Cambiar al formulario de Login
-    document.getElementById("btn-toggle-register")?.click();
-
-    // Mostrar Toast de registro exitoso
-    const toastElemento = document.getElementById("toast-registro");
-
-    const toast = bootstrap.Toast.getOrCreateInstance(toastElemento, {
-      animation: true,
-      autohide: true,
-      delay: 4000
-    });
-
-    toast.show();
-
-  });
 }
 
 function mostrarErrorRegistro(mensaje) {
-  let alerta = formulario.querySelector(".alert-registro");
+    let alerta = formulario.querySelector(".alert-registro");
 
-  if (!alerta) {
-    alerta = document.createElement("div");
-    alerta.className = "alert alert-danger text-center alert-registro";
-    document.getElementById("btn-submit-register").after(alerta);
-  }
+    if (!alerta) {
+        alerta = document.createElement("div");
+        alerta.className = "alert alert-danger text-center alert-registro";
 
-  alerta.textContent = mensaje;
-}
-
-export async function registrarUsuario(email, password) {
-  try {
-    const respuesta = await fetch(
-      "https://ajolote-backend.onrender.com/api/registro",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ email, password })
-      }
-    );
-
-    if (!respuesta.ok) {
-      console.error("Error al registrar usuario en Render");
-      return false;
+        document.getElementById("btn-submit-register").after(alerta);
     }
 
-    const datos = await respuesta.json();
-
-    if (!datos.ok) {
-      console.error(datos.mensaje);
-      return false;
-    }
-
-    return true;
-  } catch (error) {
-    console.error("Error de conexión:", error);
-    return false;
-  }
+    alerta.textContent = mensaje;
 }

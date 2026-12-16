@@ -3,9 +3,8 @@ import {
 } from "../services/carritoService.js";
 
 import {
-    USUARIO_PRUEBA_ID
-} from "../config/api.js";
-
+    obtenerUsuarioId
+} from "../pages/login/sesion.js";
 
 // Identificador de la consulta más reciente
 let versionConsulta = 0;
@@ -37,11 +36,17 @@ export async function actualizarContadorCarrito() {
 
     const version = ++versionConsulta;
 
+    const usuarioId = obtenerUsuarioId();
+
+    // Ocultar contador si no existe sesión
+    if (usuarioId === null) {
+        renderizarContador(0);
+        return;
+    }
+
     try {
 
-        const productos = await obtenerCarrito(
-            USUARIO_PRUEBA_ID
-        );
+        const productos = await obtenerCarrito(usuarioId);
 
         // Ignorar respuestas de consultas anteriores
         if (version !== versionConsulta) return;
@@ -63,14 +68,8 @@ export async function actualizarContadorCarrito() {
             error
         );
 
-        // Ocultar el contador si no conocemos su valor real
-        document.querySelectorAll(".contador-carrito")
-            .forEach(contador => {
-                contador.classList.add("d-none");
-            });
-
+        renderizarContador(0);
     }
-
 }
 
 
@@ -80,6 +79,12 @@ export function initContadorCarrito() {
     document.addEventListener(
         "carrito:actualizado",
         event => {
+
+            if (obtenerUsuarioId() === null) {
+                versionConsulta++;
+                renderizarContador(0);
+                return;
+            }
 
             const cantidad = event.detail?.cantidad;
 
